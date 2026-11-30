@@ -21,6 +21,7 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 object ThreadDetailsPage extends BrowserDriver with BasePage {
 
@@ -43,6 +44,11 @@ object ThreadDetailsPage extends BrowserDriver with BasePage {
     sendKeys(dayInputLocator, day)
     sendKeys(monthInputLocator, month)
     sendKeys(yearInputLocator, year)
+  }
+
+  def checkReplyDatePlus30Days(): String = {
+    val formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK)
+    LocalDate.now().plusDays(30).format(formatter)
   }
 
   def submitReplyDatePlus30Days(): Unit = {
