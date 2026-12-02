@@ -52,6 +52,12 @@ trait BasePage extends PageObject with BrowserDriver {
     element.click()
   }
 
+  def getElements(locator: By): Seq[WebElement] =
+    driver.findElements(locator).asScala.toSeq
+
+  def textIn(row: WebElement, locator: By): String =
+    row.findElement(locator).getText.trim
+
   /** Radio button interaction */
 
   def clickRadioButton(locator: By): Unit = {

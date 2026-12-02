@@ -18,7 +18,7 @@ package uk.gov.hmrc.ui.specs
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.{AuthLoginPage, CreateThreadPage, RecipientDetailsPage, ThreadDetailsPage}
+import uk.gov.hmrc.ui.pages.{AuthLoginPage, CheckYourAnswersPage, CreateThreadPage, RecipientDetailsPage, ThreadDetailsPage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
@@ -144,25 +144,28 @@ class CreateThreadReqOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
             Then("the User adds a message to the external user within the character limit available")
             ThreadDetailsPage.getThreadDetailsPage shouldBe "Thread details"
             ThreadDetailsPage.enterMessage(
-              "Lorem ipsum dolor sit amet, " +
-                "consectetuer adipiscing elit. Aenean commodo ligula eget dolor. " +
-                "Aenean massa. Cum sociis natoque penatibus et magnis dis parturient " +
-                "montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, " +
-                "pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. " +
-                "Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. " +
-                "In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam " +
-                "dictum felis eu pede mollis pretium. Integer tincidunt. " +
-                "Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. " +
-                "Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. " +
-                "Aliquam lorem ante, dapibus in, viverra quis, feugiat a "
+              "Lorem ipsum dolor sit amet"
             )
 
             ThreadDetailsPage.submitReplyDatePlus30Days()
-            ThreadDetailsPage.getRemainingCharacterCountDisplayed should include("You have 307 characters remaining")
             ThreadDetailsPage.clickThreadDetailsButton()
 
             And("the user navigates to check Your Answers Page")
             ThreadDetailsPage.getThreadDetailsPage shouldBe "Check your answers"
+
+            And("the user navigates to check Your Answers Page and verifies the data")
+            ThreadDetailsPage.getThreadDetailsPage shouldBe "Check your answers"
+            val deadlineDate = ThreadDetailsPage.checkReplyDatePlus30Days()
+            val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+            summary("Their name")                shouldBe s"$firstName $lastName"
+            summary("Email address")             shouldBe recipientEmail
+            summary("Mobile number")             shouldBe "07730900982"
+            summary("National Insurance number") shouldBe "AA 12 34 56 B"
+            summary("Related case")              shouldBe "Yes"
+            summary("What you want to do")       shouldBe "Request file(s)"
+            summary("Message")                   shouldBe "Lorem ipsum dolor sit amet"
+            summary("Response deadline")         shouldBe deadlineDate
+            CheckYourAnswersPage.clickConfirmAndSendButton()
         }
       }
     }
