@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.specs
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.{AuthLoginPage, CheckYourAnswersPage, CreateThreadPage, RecipientDetailsPage, ThreadDetailsPage}
-import uk.gov.hmrc.ui.specs.tags.{AcceptanceTests, SoloTests}
+import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
 class CreateThreadReqOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
@@ -106,7 +106,7 @@ class CreateThreadReqOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
 
     Scenario(
       "CreateThreadReq-3:The user navigates to What do you want to do page with Request Files selected with Yes Existing Case",
-      SoloTests
+      AcceptanceTests
     ) {
 
       forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
