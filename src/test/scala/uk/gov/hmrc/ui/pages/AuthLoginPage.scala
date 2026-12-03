@@ -21,7 +21,8 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object AuthLoginPage extends BrowserDriver with BasePage {
 
-  val url: String = TestConfiguration.url("sdec-stride-frontend")
+  val url:            String = TestConfiguration.url("sdec-stride-frontend")
+  val replyThreadUrl: String = "http://localhost:4000/sdec-stride-frontend/threads/KL897865432211/response-type"
 
   val pidLocator:                       By = By.id("pid")
   val givenNameLocator:                 By = By.id("usersGivenName")
@@ -34,7 +35,10 @@ object AuthLoginPage extends BrowserDriver with BasePage {
   val roleLocator:                      By = By.id("roles")
   val submitButtonLocator:              By = By.id("continue-button")
 
-  def navigateToStrideAuthPage(): Unit = navigateTo(url)
+  def navigateToStrideAuthPage():  Unit   = navigateTo(url)
+  def navigateToReplyThreadPage(): Unit   = navigateTo(replyThreadUrl)
+  def getReplyThreadUrl:           String = getCurrentUrl
+
   def enterStrideLoginDetails(pid: String, givenName: String, surName: String, email: String, roles: String): Unit = {
     sendKeys(pidLocator, pid)
     sendKeys(givenNameLocator, givenName)

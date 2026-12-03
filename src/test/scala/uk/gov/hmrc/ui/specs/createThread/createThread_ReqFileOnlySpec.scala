@@ -14,16 +14,17 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.specs
+package uk.gov.hmrc.ui.specs.createThread
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.{AuthLoginPage, CheckYourAnswersPage, CreateThreadPage, RecipientDetailsPage, ThreadDetailsPage}
+import uk.gov.hmrc.ui.pages.*
+import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
-class CreateThreadReqOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
-  Feature("Internal User Journey - Create New Thread with Request only file Journey") {
+class createThread_ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
+  Feature("Create New Thread with Request only file Journey") {
 
     Scenario("CreateThreadReq-1:The Stride User Navigates to Workspace Page for creating new thread", AcceptanceTests) {
       forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>

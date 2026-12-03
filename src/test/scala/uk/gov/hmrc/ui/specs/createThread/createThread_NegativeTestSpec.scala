@@ -14,17 +14,18 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.specs
+package uk.gov.hmrc.ui.specs.createThread
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.{AuthLoginPage, CreateThreadPage, RecipientDetailsPage}
+import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
-class NegativeTestCreateThreadSpec extends BaseSpec with TableDrivenPropertyChecks {
+class createThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChecks {
 
-  Feature("Internal User Journey - Create New Thread with Negative tests") {
+  Feature("Create New Thread with Negative tests") {
 
     forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
       RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
