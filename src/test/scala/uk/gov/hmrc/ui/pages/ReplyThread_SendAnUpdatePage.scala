@@ -25,14 +25,14 @@ object ReplyThread_SendAnUpdatePage extends BrowserDriver with BasePage {
   val addMessageDetailsLocator:     By = By.id("message")
   val characterCountMessageLocator: By =
     By.cssSelector("govuk-hint govuk-character-count__message govuk-character-count__status")
-  val warningTextLocator:    By = By.cssSelector(".govuk-warning-text__text")
-  val continueButtonLocator: By = By.cssSelector(".govuk-button")
+  val warningTextLocator:                     By = By.cssSelector(".govuk-warning-text__text")
+  val continueButtonLocator:                  By = By.cssSelector(".govuk-button")
   val validationErrorOnMessageTextBoxLocator: By = By.id("message-error")
 
   def getSendAndUpdateHeading:          String = getText(sendAndUpdateHeadingLocator)
   def enterMessage(addMessage: String): Unit   = sendKeys(addMessageDetailsLocator, addMessage)
   def getCharacterCountMessageText:     String = getText(characterCountMessageLocator)
-  def getWarningText:                   String = getText(warningTextLocator).replace("warning","").trim
+  def getWarningText:                   String = getText(warningTextLocator).replace("warning", "").trim
   def clickContinueButton():            Unit   = click(continueButtonLocator)
 
   def isCharacterCountMessageDisplayed(message: String): Boolean =
@@ -40,6 +40,6 @@ object ReplyThread_SendAnUpdatePage extends BrowserDriver with BasePage {
       .exists(_.getText.contains(message))
 
   def validationErrorOnMessageTextBox(): String =
-    getText(validationErrorOnMessageTextBoxLocator).split("\n").last.trim  
+    getText(validationErrorOnMessageTextBoxLocator).split("\n").last.trim
 
 }
