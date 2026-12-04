@@ -75,7 +75,7 @@ class replyThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChec
     }
 
     Scenario(
-      "System displays Character count validation error when the message exceeds tge maximum character limit on 'Send an Update' page",
+      "System displays Character count validation error when the message exceeds the maximum character limit on 'Send an Update' page",
       AcceptanceTests
     ) {
       forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
