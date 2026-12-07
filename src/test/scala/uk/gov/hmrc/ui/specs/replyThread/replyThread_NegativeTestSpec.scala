@@ -18,7 +18,7 @@ package uk.gov.hmrc.ui.specs.replyThread
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.{AuthLoginPage, CreateThreadPage, ReplyThreadPage, ReplyThread_SendAnUpdatePage}
+import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
@@ -134,6 +134,72 @@ class replyThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChec
 
         Then("Character count validation error should be displayed ")
         ReplyThread_SendAnUpdatePage.isCharacterCountMessageDisplayed("You have 1 character remaining")
+
+      }
+    }
+
+    Scenario(
+      "The Stride User gets an error message when not entering a massage and Reply Date on 'Send and Request page' ",
+      AcceptanceTests
+    ) {
+      forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
+        Given("the User navigates to workspace Page to work on the existing thread ")
+        AuthLoginPage.navigateToStrideAuthPage()
+        AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
+        AuthLoginPage.clickSubmitButton()
+        CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
+        CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
+        CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+        AuthLoginPage.navigateToReplyThreadPage()
+
+        And("the HMRC user request files to the customer")
+        ReplyThreadPage.clickSendAndReqAMessageRadioButton()
+        ReplyThreadPage.clickSubmitButton()
+
+        And("the HMRC user is navigated to the 'Send and request message page ")
+        ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
+
+        When("the User clicks on continue button without entering message ")
+        ReplyThread_SendAndRequestMsgPage.clickContinueButton()
+
+        Then("System displays a validation error prompting the user to Enter a message and add a reply date")
+        ReplyThread_SendAndRequestMsgPage.getErrorMessageTextBox shouldBe "Enter a message"
+        ReplyThread_SendAndRequestMsgPage.getDateErrorMessage    shouldBe "Enter the day, month and year"
+
+      }
+    }
+
+    Scenario(
+      "The Stride User gets an error message when entering a massage and enters a past Reply Date on 'Send and Request page' ",
+      AcceptanceTests
+    ) {
+      forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
+        Given("the User navigates to workspace Page to work on the existing thread ")
+        AuthLoginPage.navigateToStrideAuthPage()
+        AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
+        AuthLoginPage.clickSubmitButton()
+        CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
+        CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
+        CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+        AuthLoginPage.navigateToReplyThreadPage()
+
+        And("the HMRC user request files to the customer")
+        ReplyThreadPage.clickSendAndReqAMessageRadioButton()
+        ReplyThreadPage.clickSubmitButton()
+
+        And("the HMRC user is navigated to the 'Send and request message page ")
+        ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
+
+        When("the User clicks on continue button after entering message and past date ")
+        ReplyThread_SendAndRequestMsgPage.enterMessage(
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut "
+        )
+        ThreadDetailsPage.submitReplyDate("11", "11", "2026")
+        ReplyThread_SendAndRequestMsgPage.clickContinueButton()
+
+        Then("System displays a error message")
+
+        ReplyThread_SendAndRequestMsgPage.getDateErrorMessage shouldBe "The response date must be in the future"
 
       }
     }
