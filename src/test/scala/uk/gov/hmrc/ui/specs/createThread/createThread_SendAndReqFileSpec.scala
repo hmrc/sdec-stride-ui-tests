@@ -24,42 +24,51 @@ import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
 class createThread_SendAndReqFileSpec extends BaseSpec with TableDrivenPropertyChecks {
+
+  override def beforeEach(): Unit = {
+    super.beforeEach()
+    StrideUserLoginData.usersWithChildBenefitsManagerRole.foreach { case (pid, givenName, surName, email, roles) =>
+
+      Given("Child Benefits User navigates to Stride Authentication Page with the credentials")
+      AuthLoginPage.navigateToStrideAuthPage()
+      AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
+      AuthLoginPage.clickSubmitButton()
+
+      And("the User views Workspace Navigation page a Create thread button is displayed")
+      CreateThreadPage.getWorkspaceHeading           shouldBe "Workspace"
+      CreateThreadPage.isCreateThreadButtonDisplayed shouldBe true
+
+      And("the button must be selectable")
+      CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
+      CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+
+      And("the User clicks on the create thread button and the User navigates to the Recipient details page")
+      CreateThreadPage.clickCreateThreadButton()
+      CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
+
+      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
+        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
+          And(s"the User enters recipient Details")
+          RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
+
+      }
+    }
+  }
+
   Feature("Create New Thread with Send and Request file Journey") {
 
     Scenario(
       "The Stride User Navigates to Workspace Page for creating new thread and enters RecipentDetails",
       AcceptanceTests
     ) {
-      forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-        Given("Child Benefits User navigates to Stride Authentication Page with the credentials ")
-        AuthLoginPage.navigateToStrideAuthPage()
-        AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
-        AuthLoginPage.clickSubmitButton()
+      When(s"the User enters the remaining recipient Details information")
+      RecipientDetailsPage.selectNoForExistingCase()
+      RecipientDetailsPage.clickContinueButton()
+      CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
 
-        When("""the User views Workspace Navigation page a "Create thread" button is displayed""")
-        CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
-        CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-        CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+      And("the user clicks on continue button but does not navigate to the next page")
+      CreateThreadPage.clickSubmitButton()
 
-        And("the User clicks on the create thread button it should navigate to the Recipient Details page")
-        CreateThreadPage.clickCreateThreadButton()
-        CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
-
-        Then("the User clicks on continue button and navigates to next page")
-        RecipientDetailsData.usersWithCorrectLoginDetails foreach {
-          case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
-            RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
-            RecipientDetailsPage.clickContinueButton()
-            RecipientDetailsPage.selectNoForExistingCase()
-            RecipientDetailsPage.clickContinueButton()
-            CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
-
-            And("the user clicks on continue button but does not navigate to the next page")
-            CreateThreadPage.clickSubmitButton()
-        }
-      }
     }
-
   }
-
 }
