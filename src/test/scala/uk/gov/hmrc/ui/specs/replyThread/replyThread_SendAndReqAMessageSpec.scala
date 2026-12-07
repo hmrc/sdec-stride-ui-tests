@@ -52,7 +52,7 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
       ReplyThreadPage.clickSendAndReqAMessageRadioButton()
       ReplyThreadPage.clickSubmitButton()
 
-        And("the HMRC user is navigated to the Send and Request A Message ")
+      And("the user is navigated to the Send and Request A Message ")
         ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
 
         Then("the User adds a message to the external user within the character limit available")
@@ -75,7 +75,6 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
         And("the User clicks on continue button ")
         ReplyThread_SendAnUpdatePage.clickContinueButton()
 
-      }
     }
   }
 }
