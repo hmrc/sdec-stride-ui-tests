@@ -33,9 +33,9 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
       AuthLoginPage.navigateToStrideAuthPage()
       AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
       AuthLoginPage.clickSubmitButton()
-      CreateThreadPage.getWorkspaceHeading shouldBe "Workspace"
+      CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
       CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-      CreateThreadPage.getCreateThreadButtonText shouldBe "Create new thread"
+      CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
       AuthLoginPage.navigateToReplyThreadPage()
 
     }
@@ -87,9 +87,9 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
           AuthLoginPage.navigateToStrideAuthPage()
           AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
           AuthLoginPage.clickSubmitButton()
-          CreateThreadPage.getWorkspaceHeading shouldBe "Workspace"
+          CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
           CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-          CreateThreadPage.getCreateThreadButtonText shouldBe "Create new thread"
+          CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
           AuthLoginPage.navigateToReplyThreadPage()
 
           When("the HMRC user chooses the option Send and request message to the customer")
