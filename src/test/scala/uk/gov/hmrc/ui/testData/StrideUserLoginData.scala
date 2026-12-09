@@ -22,18 +22,29 @@ object StrideUserLoginData {
 
   val strideUserLoginDetails: TableFor5[String, String, String, String, String] = Table(
     ("pid", "givenName", "surName", "email", "roles"),
-    ("12345", "TestGivenName", "TestsurName", "t@example.com", "SDEC_CHB_User")
+    ("12345", "TestGivenName", "TestsurName", "t@example.com", "SDEC_CHB_User"),
+    ("123456", "TestFirst", "TestLast", "incorrect@example.com", "SDEC_User")
   )
 
-  val usersWithChildBenefitsManagerRole: TableFor5[String, String, String, String, String] =
-    strideUserLoginDetails.filter { row =>
-      val pid = row.productElement(0).toString
-      pid.contains("12345")
+  private def rowsWhere(column: Int, value: String): Seq[(String, String, String, String, String)] =
+    strideUserLoginDetails.collect {
+      case row if row.productElement(column) == value =>
+        (
+          row.productElement(0).toString,
+          row.productElement(1).toString,
+          row.productElement(2).toString,
+          row.productElement(3).toString,
+          row.productElement(4).toString
+        )
     }
 
-  def getUsersWithRole(roleName: String): TableFor5[String, String, String, String, String] =
-    strideUserLoginDetails.filter { row =>
-      val pid = row.productElement(0).toString
-      pid.contains(pid)
-    }
+  val usersWithChildBenefitsManagerRole: Seq[(String, String, String, String, String)] =
+    rowsWhere(0, "12345")
+
+  val usersWithIncorrectRole: Seq[(String, String, String, String, String)] =
+    rowsWhere(0, "123456")
+
+  def getAllStrideUserData: List[(String, String, String, String, String)] =
+    strideUserLoginDetails.toList
+
 }

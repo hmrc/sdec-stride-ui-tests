@@ -18,98 +18,18 @@ package uk.gov.hmrc.ui.specs.createThread
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.{AuthLoginPage, CreateThreadPage, RecipientDetailsPage}
+import uk.gov.hmrc.ui.pages.{AuthLoginPage, CreateThreadPage, RecipientDetailsPage, ThreadDetailsPage}
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
 class createThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChecks {
 
-  Feature("Create New Thread with Negative tests") {
+  override def beforeEach(): Unit = {
+    super.beforeEach()
+    StrideUserLoginData.usersWithChildBenefitsManagerRole.foreach { case (pid, givenName, surName, email, roles) =>
 
-    forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
-        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
-
-          Scenario(
-            s"User with roles clicks Submit button without selecting options for recipient ",
-            AcceptanceTests
-          ) {
-
-            Given("Child Benefits User navigates to Stride Authentication Page with the credentials")
-            AuthLoginPage.navigateToStrideAuthPage()
-            AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
-            AuthLoginPage.clickSubmitButton()
-
-            And("the User views Workspace Navigation page a Create thread button is displayed")
-            CreateThreadPage.getWorkspaceHeading           shouldBe "Workspace"
-            CreateThreadPage.isCreateThreadButtonDisplayed shouldBe true
-
-            And("the button must be selectable")
-            CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-            CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
-
-            When("the User clicks on the create thread button and the User navigates to the Recipient details page")
-            CreateThreadPage.clickCreateThreadButton()
-            CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
-
-            And(s"the User enters recipient  and navigates to What do you want page")
-            RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
-            RecipientDetailsPage.selectNoForExistingCase()
-            RecipientDetailsPage.clickContinueButton()
-            CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
-
-            Then("the User clicks on submit button without selecting the options")
-            CreateThreadPage.clickSubmitButton()
-
-            And("the user receives an error message")
-            CreateThreadPage.getErrorResponseWhenNoRadioButtonClicked shouldBe "Select what you need to do"
-          }
-      }
-
-    }
-  }
-
-  Scenario("the user navigates to what do you want to do page and clicks the back link ", AcceptanceTests) {
-
-    forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
-        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
-          Given("Child Benefits User navigates to Stride Authentication Page with the credentials ")
-          AuthLoginPage.navigateToStrideAuthPage()
-          AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
-          AuthLoginPage.clickSubmitButton()
-
-          And("the User views Workspace Navigation page a Create thread button is displayed")
-          CreateThreadPage.getWorkspaceHeading           shouldBe "Workspace"
-          CreateThreadPage.isCreateThreadButtonDisplayed shouldBe true
-
-          And("the button must be selectable")
-          CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-          CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
-
-          When("the User clicks on the create thread button and the User navigates to the Recipient details pag")
-          CreateThreadPage.clickCreateThreadButton()
-          CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
-
-          Then("the User clicks on continue button and navigates to What do you want page ")
-
-          RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
-          RecipientDetailsPage.selectNoForExistingCase()
-          RecipientDetailsPage.clickContinueButton()
-          CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
-
-          And("the user clicks on back Link button and navigates to recipient details page")
-          CreateThreadPage.clickBackLink()
-          CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
-      }
-    }
-  }
-
-  Scenario("Recipient details form validation", AcceptanceTests) {
-
-    forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-      Given("Child Benefits User navigates to Stride Authentication Page with the credentials ")
+      Given("Child Benefits User navigates to Stride Authentication Page with the credentials")
       AuthLoginPage.navigateToStrideAuthPage()
       AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
       AuthLoginPage.clickSubmitButton()
@@ -122,11 +42,104 @@ class createThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChe
       CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
       CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
 
-      Then("the User clicks on the create thread button and the User navigates to the Recipient details pag")
+      And("the User clicks on the create thread button and the User navigates to the Recipient details page")
       CreateThreadPage.clickCreateThreadButton()
       CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
 
-      And("the User provides incorrect first name, clicks on Continue button and receives respective error message")
+    }
+  }
+  Feature("Create New Thread with Negative tests") {
+
+    Scenario(
+      s"User clicks Submit button without selecting options for recipient ",
+      AcceptanceTests
+    ) {
+
+      When(s"the User enters recipient  and navigates to What do you want page")
+      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
+        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
+          RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
+
+          And("the user selects the remaining recipient details")
+          RecipientDetailsPage.selectNoForExistingCase()
+          RecipientDetailsPage.clickContinueButton()
+
+          And(
+            "the User navigates to What do you want to do page and clicks on submit button without selecting the options"
+          )
+          CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
+          CreateThreadPage.clickSubmitButton()
+
+          Then("the user receives an error message")
+          CreateThreadPage.getErrorResponseWhenNoRadioButtonClicked shouldBe "Select what you need to do"
+      }
+    }
+
+    Scenario("the user navigates to what do you want to do page and clicks the back link ", AcceptanceTests) {
+
+      When(s"the User enters recipient  and navigates to What do you want page")
+      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
+        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
+          RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
+
+          And("the User clicks on continue button and navigates to What do you want page ")
+          RecipientDetailsPage.selectNoForExistingCase()
+          RecipientDetailsPage.clickContinueButton()
+          CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
+
+          Then("the user clicks on back Link button and navigates to recipient details page")
+          CreateThreadPage.clickBackLink()
+          CreateThreadPage.getRecipientDetailsHeadingText shouldBe "Recipient details"
+      }
+
+    }
+    Scenario(
+      "the user navigates to what do you want to do page with Request Files selected and No Existing Case and navigates to Thread Details page to get the character count status in message ",
+      AcceptanceTests
+    ) {
+
+      When(s"the User enters recipient  and navigates to What do you want page")
+      RecipientDetailsData.usersWithCorrectLoginDetails.foreach {
+        case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
+          RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
+
+          And(s"the User enters the remaining recipient Details information")
+          RecipientDetailsPage.selectNoForExistingCase()
+          RecipientDetailsPage.clickContinueButton()
+          CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
+
+          And("the user clicks on continue button it should navigate to the next page")
+          CreateThreadPage.clickReqFilesRadioButton()
+          CreateThreadPage.clickSubmitButton()
+
+          Then("the User adds a message to the external user within the character limit available")
+          ThreadDetailsPage.getThreadDetailsPage shouldBe "Thread details"
+          ThreadDetailsPage.enterMessage(
+            "Lorem ipsum dolor sit amet, " +
+              "consectetuer adipiscing elit. Aenean commodo ligula eget dolor. " +
+              "Aenean massa. Cum sociis natoque penatibus et magnis dis parturient " +
+              "montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, " +
+              "pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. " +
+              "Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. " +
+              "In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam " +
+              "dictum felis eu pede mollis pretium. Integer tincidunt. " +
+              "Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. " +
+              "Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. " +
+              "Aliquam lorem ante, dapibus in, viverra quis, feugiat a "
+          )
+          ThreadDetailsPage.submitReplyDatePlus30Days()
+          ThreadDetailsPage.getRemainingCharacterCountDisplayed should include("You have 307 characters remaining")
+          ThreadDetailsPage.clickThreadDetailsButton()
+
+          And("the user navigates to check Your Answers Page")
+          ThreadDetailsPage.getThreadDetailsPage shouldBe "Check your answers"
+      }
+
+    }
+
+    Scenario("Recipient details form validation", AcceptanceTests) {
+
+      When("the User provides incorrect first name, clicks on Continue button and receives respective error message")
       RecipientDetailsData.usersWithSpecialCharacter foreach {
         case (firstName, lastName, recipientEmail, mobileNumber, niNumber) =>
           RecipientDetailsPage.enterRecipientDetails(firstName, lastName, recipientEmail, mobileNumber, niNumber)
@@ -202,5 +215,6 @@ class createThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChe
           }
       }
     }
+
   }
 }
