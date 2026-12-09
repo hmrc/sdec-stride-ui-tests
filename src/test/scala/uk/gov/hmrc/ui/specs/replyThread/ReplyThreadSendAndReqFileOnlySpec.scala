@@ -23,7 +23,7 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
-class replyThread_ResolveThreadSpec extends BaseSpec with TableDrivenPropertyChecks {
+class ReplyThreadSendAndReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -41,17 +41,19 @@ class replyThread_ResolveThreadSpec extends BaseSpec with TableDrivenPropertyChe
     }
   }
 
-  Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
+  Feature("Internal User Journey - Reply to existing thread for Send and Request File only spec journey") {
 
-    Scenario("The Stride User Navigates to Workspace Page to reply to the Existing Thread", AcceptanceTests) {
+    Scenario(
+      "The Stride User Navigates to Workspace Page to Send and req file  to the Existing Thread",
+      AcceptanceTests
+    ) {
 
-      When("the user chooses the option to resolve thread to the customer")
-      ReplyThreadPage.clickResolveThreadRadioButton()
+      When("the HMRC user request files to the customer")
+      ReplyThreadPage.clickSendAndReqFilesRadioButton()
       ReplyThreadPage.clickSubmitButton()
 
-      Then("the user is navigated to the  next page ")
+      Then("the HMRC user is navigated to the next page ")
 
     }
   }
-
 }
