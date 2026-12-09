@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object creationConfirmation_ReqFileOnlyPage extends BrowserDriver with BasePage {
 
-  val confirmAndSendButtonLocator: By = By.cssSelector("button.govuk-button")
+  val confirmationBannerLocator: By = By.cssSelector(".govuk-panel__title")
 
   val checkSummaryLocator:      By = By.cssSelector("dl.govuk-summary-list > .govuk-summary-list__row")
   val keyCheckSummaryLocator:   By = By.cssSelector("dt.govuk-summary-list__key")
@@ -29,8 +29,8 @@ object creationConfirmation_ReqFileOnlyPage extends BrowserDriver with BasePage 
 
   def getSummaryRows: Seq[WebElement] = getElements(checkSummaryLocator)
 
-  def getKeyRows:                     String = getText(keyCheckSummaryLocator)
-  def clickConfirmAndSendButton():    Unit   = click(confirmAndSendButtonLocator)
+  def getKeyRows: String = getText(keyCheckSummaryLocator)
+
   def getCheckYourAnswersPageLocator: String = getTitle
 
   def getSummaryData: Map[String, String] =
