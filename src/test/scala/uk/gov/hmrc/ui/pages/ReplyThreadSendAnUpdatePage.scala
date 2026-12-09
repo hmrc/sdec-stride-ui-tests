@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.pages
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-object ReplyThread_SendAnUpdatePage extends BrowserDriver with BasePage {
+object ReplyThreadSendAnUpdatePage extends BrowserDriver with BasePage {
 
   val sendAndUpdateHeadingLocator:  By = By.cssSelector(".govuk-heading-l")
   val addMessageDetailsLocator:     By = By.id("message")
