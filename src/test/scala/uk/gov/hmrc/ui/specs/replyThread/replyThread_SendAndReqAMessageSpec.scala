@@ -33,9 +33,9 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
       AuthLoginPage.navigateToStrideAuthPage()
       AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
       AuthLoginPage.clickSubmitButton()
-      CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
+      CreateThreadPage.getWorkspaceHeading shouldBe "Workspace"
       CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-      CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+      CreateThreadPage.getCreateThreadButtonText shouldBe "Create new thread"
       AuthLoginPage.navigateToReplyThreadPage()
 
     }
@@ -53,72 +53,73 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
       ReplyThreadPage.clickSubmitButton()
 
       And("the user is navigated to the Send and Request A Message ")
-        ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
+      ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
 
-        Then("the User adds a message to the external user within the character limit available")
-        ReplyThread_SendAndRequestMsgPage.enterMessage(
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
-            "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
-            "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
-            "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-        )
+      Then("the User adds a message to the external user within the character limit available")
+      ReplyThread_SendAndRequestMsgPage.enterMessage(
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
+          "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
+          "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
+          "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      )
 
-        And("Character count indicator should be displayed ")
-        ReplyThread_SendAndRequestMsgPage.isCharacterCountMsgDisplayed("You have 555 characters remaining")
-        ReplyThread_SendAndRequestMsgPage.getWarningText should include(
-          "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
-        )
+      And("Character count indicator should be displayed ")
+      ReplyThread_SendAndRequestMsgPage.isCharacterCountMsgDisplayed("You have 555 characters remaining")
+      ReplyThread_SendAndRequestMsgPage.getWarningText should include(
+        "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
+      )
 
-        And("the user enters the future reply date")
-        ThreadDetailsPage.submitReplyDatePlus30Days()
+      And("the user enters the future reply date")
+      ThreadDetailsPage.submitReplyDatePlus30Days()
 
-        And("the User clicks on continue button ")
-        ReplyThread_SendAnUpdatePage.clickContinueButton()
+      And("the User clicks on continue button ")
+      ReplyThread_SendAnUpdatePage.clickContinueButton()
 
     }
-  Feature("Internal User Journey - Reply to existing thread for Send and Request a message only spec journey") {
-    forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-      Scenario(
-        "The Stride User Navigates to Workspace Page to send and request a message to the Existing Thread",
-        AcceptanceTests
-      ) {
+    Feature("Internal User Journey - Reply to existing thread for Send and Request a message only spec journey") {
+      forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
+        Scenario(
+          "The Stride User Navigates to Workspace Page to send and request a message to the Existing Thread",
+          AcceptanceTests
+        ) {
 
-        Given("the User navigates to workspace Page to work on the existing thread ")
-        AuthLoginPage.navigateToStrideAuthPage()
-        AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
-        AuthLoginPage.clickSubmitButton()
-        CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
-        CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-        CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
-        AuthLoginPage.navigateToReplyThreadPage()
+          Given("the User navigates to workspace Page to work on the existing thread ")
+          AuthLoginPage.navigateToStrideAuthPage()
+          AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
+          AuthLoginPage.clickSubmitButton()
+          CreateThreadPage.getWorkspaceHeading shouldBe "Workspace"
+          CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
+          CreateThreadPage.getCreateThreadButtonText shouldBe "Create new thread"
+          AuthLoginPage.navigateToReplyThreadPage()
 
-        When("the HMRC user chooses the option Send and request message to the customer")
-        ReplyThreadPage.clickSendAndReqAMessageRadioButton()
-        ReplyThreadPage.clickSubmitButton()
+          When("the HMRC user chooses the option Send and request message to the customer")
+          ReplyThreadPage.clickSendAndReqAMessageRadioButton()
+          ReplyThreadPage.clickSubmitButton()
 
-        And("the HMRC user is navigated to the Send and Request A Message ")
-        ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
+          And("the HMRC user is navigated to the Send and Request A Message ")
+          ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
 
-        Then("the User adds a message to the external user within the character limit available")
-        ReplyThread_SendAndRequestMsgPage.enterMessage(
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
-            "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
-            "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
-            "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-        )
+          Then("the User adds a message to the external user within the character limit available")
+          ReplyThread_SendAndRequestMsgPage.enterMessage(
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
+              "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
+              "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
+              "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          )
 
-        And("Character count indicator should be displayed ")
-        ReplyThread_SendAndRequestMsgPage.isCharacterCountMsgDisplayed("You have 555 characters remaining")
-        ReplyThread_SendAndRequestMsgPage.getWarningText should include(
-          "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
-        )
+          And("Character count indicator should be displayed ")
+          ReplyThread_SendAndRequestMsgPage.isCharacterCountMsgDisplayed("You have 555 characters remaining")
+          ReplyThread_SendAndRequestMsgPage.getWarningText should include(
+            "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
+          )
 
-        And("the user enters the future reply date")
-        ThreadDetailsPage.submitReplyDatePlus30Days()
+          And("the user enters the future reply date")
+          ThreadDetailsPage.submitReplyDatePlus30Days()
 
-        And("the User clicks on continue button ")
-        ReplyThread_SendAnUpdatePage.clickContinueButton()
+          And("the User clicks on continue button ")
+          ReplyThread_SendAnUpdatePage.clickContinueButton()
 
+        }
       }
     }
   }
