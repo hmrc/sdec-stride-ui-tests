@@ -63,14 +63,14 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
         ThreadDetailsPage.getThreadDetailsPage shouldBe "Check your answers"
         val deadlineDate = ThreadDetailsPage.checkReplyDatePlus30Days()
         val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
-        summary("Their name") shouldBe s"$firstName $lastName"
-        summary("Email address") shouldBe recipientEmail
-        summary("Mobile number") shouldBe "07730900982"
+        summary("Their name")                shouldBe s"$firstName $lastName"
+        summary("Email address")             shouldBe recipientEmail
+        summary("Mobile number")             shouldBe "07730900982"
         summary("National Insurance number") shouldBe "AA 12 34 56 B"
-        summary("Related case") shouldBe "Yes"
-        summary("What you want to do") shouldBe "Request file(s)"
-        summary("Message") shouldBe "Lorem ipsum dolor sit amet"
-        summary("Response deadline") shouldBe deadlineDate
+        summary("Related case")              shouldBe "Yes"
+        summary("What you want to do")       shouldBe "Request file(s)"
+        summary("Message")                   shouldBe "Lorem ipsum dolor sit amet"
+        summary("Response deadline")         shouldBe deadlineDate
         CheckYourAnswersPage.clickConfirmAndSendButton()
       }
     }
@@ -85,7 +85,6 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
 
       And("the user clicks on continue button it should navigate to the next page")
       println("----------------------Done--------------")
-
 
     }
 
