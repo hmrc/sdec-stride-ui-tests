@@ -44,10 +44,30 @@ class replyThread_SendAndReqAMessageSpec extends BaseSpec with TableDrivenProper
         ReplyThreadPage.clickSendAndReqAMessageRadioButton()
         ReplyThreadPage.clickSubmitButton()
 
-        Then("the HMRC user is navigated to the next page ")
+        And("the HMRC user is navigated to the Send and Request A Message ")
+        ReplyThread_SendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
+
+        Then("the User adds a message to the external user within the character limit available")
+        ReplyThread_SendAndRequestMsgPage.enterMessage(
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
+            "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
+            "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
+            "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        )
+
+        And("Character count indicator should be displayed ")
+        ReplyThread_SendAndRequestMsgPage.isCharacterCountMsgDisplayed("You have 555 characters remaining")
+        ReplyThread_SendAndRequestMsgPage.getWarningText should include(
+          "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
+        )
+
+        And("the user enters the future reply date")
+        ThreadDetailsPage.submitReplyDatePlus30Days()
+
+        And("the User clicks on continue button ")
+        ReplyThread_SendAnUpdatePage.clickContinueButton()
 
       }
     }
-
   }
 }
