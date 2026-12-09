@@ -23,7 +23,7 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
-class replyThread_NegativeTestSpec extends BaseSpec with TableDrivenPropertyChecks {
+class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   override def beforeEach(): Unit = {
     super.beforeEach()

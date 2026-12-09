@@ -23,7 +23,7 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
-class insufficientRoleTestSpec extends BaseSpec with TableDrivenPropertyChecks {
+class InsufficientRoleTestSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   Feature("Insufficient Role Test") {
 

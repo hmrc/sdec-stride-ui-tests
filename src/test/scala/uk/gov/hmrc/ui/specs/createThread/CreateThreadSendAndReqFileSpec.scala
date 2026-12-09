@@ -23,7 +23,7 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
 
-class createThread_SendAndReqFileSpec extends BaseSpec with TableDrivenPropertyChecks {
+class CreateThreadSendAndReqFileSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   override def beforeEach(): Unit = {
     super.beforeEach()
