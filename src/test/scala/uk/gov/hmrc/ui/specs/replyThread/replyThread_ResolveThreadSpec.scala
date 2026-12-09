@@ -24,27 +24,34 @@ import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
 class replyThread_ResolveThreadSpec extends BaseSpec with TableDrivenPropertyChecks {
-  Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
-    forAll(StrideUserLoginData.strideUserLoginDetails) { (pid, givenName, surName, email, roles) =>
-      Scenario("The Stride User Navigates to Workspace Page to resolve to the Existing Thread", AcceptanceTests) {
 
-        Given("the User navigates to workspace Page to work on the existing thread ")
-        AuthLoginPage.navigateToStrideAuthPage()
-        AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
-        AuthLoginPage.clickSubmitButton()
-        CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
-        CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
-        CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
-        AuthLoginPage.navigateToReplyThreadPage()
+  override def beforeEach(): Unit = {
+    super.beforeEach()
+    StrideUserLoginData.usersWithChildBenefitsManagerRole.foreach { case (pid, givenName, surName, email, roles) =>
 
-        When("the HMRC user chooses the option to resolve thread to the customer")
-        ReplyThreadPage.clickResolveThreadRadioButton()
-        ReplyThreadPage.clickSubmitButton()
+      Given("Child Benefits User navigates to Stride Authentication Page with the credentials")
+      AuthLoginPage.navigateToStrideAuthPage()
+      AuthLoginPage.enterStrideLoginDetails(pid, givenName, surName, email, roles)
+      AuthLoginPage.clickSubmitButton()
+      CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
+      CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
+      CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
+      AuthLoginPage.navigateToReplyThreadPage()
 
-        Then("the HMRC user is navigated to the  next page ")
-
-      }
     }
-
   }
+
+  Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
+
+    Scenario("The Stride User Navigates to Workspace Page to reply to the Existing Thread", AcceptanceTests) {
+
+      When("the user chooses the option to resolve thread to the customer")
+      ReplyThreadPage.clickResolveThreadRadioButton()
+      ReplyThreadPage.clickSubmitButton()
+
+      Then("the user is navigated to the  next page ")
+
+    }
+  }
+
 }

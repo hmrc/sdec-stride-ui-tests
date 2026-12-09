@@ -31,6 +31,7 @@ object CreateThreadPage extends BrowserDriver with BasePage {
   val reqFilesLocator:                      By = By.id("threadType_1")
   val sendAndReqFilesLocator:               By = By.id("threadType_2")
   val backLinkLocator:                      By = By.cssSelector(".govuk-back-link")
+  val insufficientRoleLocator:              By = By.cssSelector("#main-content > h1")
 
   def getCreateThreadButton:                    WebElement = getElement(createThreadButtonLocator)
   def getWorkspaceHeading:                      String     = getText(workspaceHeadingLocator)
@@ -47,4 +48,5 @@ object CreateThreadPage extends BrowserDriver with BasePage {
   def getErrorResponseWhenNoRadioButtonClicked: String     = getText(errorWhenNoRadioButtonClickedLocator)
   def clickSubmitButton():                      Unit       = click(submitButtonLocator)
   def clickBackLink():                          Unit       = click(backLinkLocator)
+  def getInsufficientRole():                    String     = getText(insufficientRoleLocator)
 }
