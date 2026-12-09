@@ -44,7 +44,7 @@ object StrideUserLoginData {
   val usersWithIncorrectRole: Seq[(String, String, String, String, String)] =
     rowsWhere(0, "123456")
 
-  def getAllRecipients: List[(String, String, String, String, String)] =
+  def getAllStrideUserData: List[(String, String, String, String, String)] =
     strideUserLoginDetails.toList
 
 }
