@@ -19,9 +19,12 @@ package uk.gov.hmrc.ui.specs.creationConfirmation
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
+import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, getListOfFileNames}
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
+
+import scala.language.postfixOps
 
 class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
 
@@ -46,7 +49,7 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
           RecipientDetailsPage.clickContinueButton()
 
       }
-      Then("the User adds a message to the external user within the character limit available")
+      And("the User adds a message to the external user within the character limit available")
       CreateThreadPage.clickReqFilesRadioButton()
       CreateThreadPage.clickSubmitButton()
       ThreadDetailsPage.getThreadDetailsPage shouldBe "Thread details"
@@ -76,15 +79,55 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
     }
   }
 
-  Feature("Creation Confirmation & Thread Update Page for Request Files Only Journey") {
+  Feature("Files Requested summery is displayed on 'Creation Confirmation & Thread Update' page") {
 
     Scenario(
-      "Files Requested summery is displayed on 'Creation Confirmation & Thread Update' page",
+      "Stride user can view all details of the requested files on 'Creation Confirmation & Thread Update' page",
       AcceptanceTests
     ) {
 
-      And("the user clicks on continue button it should navigate to the next page")
-      println("----------------------Done--------------")
+      When("Stride user views the correct customer details on 'Creation Confirmation & Thread Update page")
+      CreationConfirmationReqFileOnlyPage.getCustomerName shouldBe "CustomerFirstname CustomerLastname"
+      CreationConfirmationReqFileOnlyPage.getCustomerThreadReferenceNumber shouldBe "Thread reference number: KL897865432211"
+
+      And("'Files requested' banner' should disappear upon page refresh")
+      // this step will be carried out once the integration is in place
+      /*      CreationConfirmationReqFileOnlyPage.getFilesRequestedBanner shouldBe "File(s) requested"
+      CreationConfirmationReqFileOnlyPage.refreshPage()
+      CreationConfirmationReqFileOnlyPage.filesRequestedBannerIsNotDisplayed("File(s) requested")*/
+
+      Then("Requested file names are listed alongside the submission deadline instructions in the blue callout panel")
+      CreationConfirmationReqFileOnlyPage.getFileSubmissionInstructionText shouldBe "The following must be provided by " + CreationConfirmationReqFileOnlyPage.fileSubmissionDeadlineDate
+      getListOfFileNames(CreationConfirmationReqFileOnlyPage.listOfFileNamesLocator) shouldBe Seq(
+        "P60",
+        "Birth certificate",
+        "Driving licence"
+      )
+
+      And("Files requested date matches 'Created' date, both reflecting the current system date")
+      assertTextOnPage(CreationConfirmationReqFileOnlyPage.fileRequestedTextLocator, "File(s) requested by HMRC")
+      assertTextOnPage(
+        CreationConfirmationReqFileOnlyPage.fileRequestedDateLocator,
+        CreationConfirmationReqFileOnlyPage.expectedFileRequestedDate
+      )
+      CreationConfirmationReqFileOnlyPage.getFileRequestedDate should include(
+        CreationConfirmationReqFileOnlyPage.getCreatedDate
+      )
+
+      And("Files submission date same as 'Next Response due' date")
+      assertTextOnPage(
+        CreationConfirmationReqFileOnlyPage.fileSubmissionDeadlineDateLocator,
+        CreationConfirmationReqFileOnlyPage.getNextResponseDueDate
+      )
+
+      And("Exact message is retrieved as entered by stride user")
+      CreationConfirmationReqFileOnlyPage.getMessageByStrideUser shouldBe "Please provide the following: P60 for the current tax year, along with your birth certificate and driving licence."
+
+      And("All thread actions are displayed")
+      CreationConfirmationReqFileOnlyPage.isReplyButtonDisplayed        shouldBe true
+      CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true
+      CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
+      CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
     }
 
