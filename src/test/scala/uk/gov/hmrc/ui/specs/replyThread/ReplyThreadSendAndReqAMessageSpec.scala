@@ -75,6 +75,27 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
       And("the User clicks on continue button ")
       ReplyThreadSendAnUpdatePage.clickContinueButton()
 
+      And("the user navigates to check Your Answers Page and verifies the data")
+      ReplyThreadSendAndRequestMsgPage.getCheckYourAnswersPage shouldBe "Check your answers"
+
+      val deadlineDate = CheckYourAnswersPage.getResponseDeadLine30Days()
+      val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+      summary("What you want to do") shouldBe "Send and request a message"
+      summary(
+        "Message to the individual"
+      ) shouldBe "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
+        "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
+        "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
+        "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      summary("Response deadline") shouldBe deadlineDate
+
+      CheckYourAnswersPage.getWarningText should include(
+        "The recipient will be notified immediately once you confirm and send."
+      )
+
+      And("the User clicks on Confirm and Submit button ")
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+
     }
 
   }

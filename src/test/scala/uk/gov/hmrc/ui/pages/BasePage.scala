@@ -23,6 +23,9 @@ import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
 import java.time.Duration
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import scala.jdk.CollectionConverters.*
 
 trait BasePage extends PageObject with BrowserDriver {
@@ -50,6 +53,11 @@ trait BasePage extends PageObject with BrowserDriver {
   override def click(locator: By): Unit = {
     val element = fluentWait.until(ExpectedConditions.elementToBeClickable(locator))
     element.click()
+  }
+
+  def checkReplyDatePlusNoOfDays(value: Int): String = {
+    val formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK)
+    LocalDate.now().plusDays(value).format(formatter)
   }
 
   def getElements(locator: By): Seq[WebElement] =

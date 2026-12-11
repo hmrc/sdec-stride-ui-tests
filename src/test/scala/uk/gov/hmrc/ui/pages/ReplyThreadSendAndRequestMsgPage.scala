@@ -25,10 +25,11 @@ object ReplyThreadSendAndRequestMsgPage extends BrowserDriver with BasePage {
   val addWriteMessageLocator:          By = By.id("message")
   val characterCountMessageLocator:    By =
     By.cssSelector("govuk-hint govuk-character-count__message govuk-character-count__status")
-  val warningTextLocator:      By = By.cssSelector(".govuk-warning-text__text")
-  val continueButtonLocator:   By = By.cssSelector(".govuk-button")
-  val messageBoxErrorLocator:  By = By.cssSelector("#message-error")
-  val dateErrorMessageLocator: By = By.cssSelector("#responseDate-error")
+  val warningTextLocator:               By = By.cssSelector(".govuk-warning-text__text")
+  val continueButtonLocator:            By = By.cssSelector(".govuk-button")
+  val messageBoxErrorLocator:           By = By.cssSelector("#message-error")
+  val dateErrorMessageLocator:          By = By.cssSelector("#responseDate-error")
+  val checkYourAnswersPageTitleLocator: By = By.cssSelector("h1.govuk-heading-l")
 
   def getSendAndReqAMsgTitle:                        String  = getText(sendAndRequestMsgHeadingLocator)
   def enterMessage(addMessage: String):              Unit    = sendKeys(addWriteMessageLocator, addMessage)
@@ -42,5 +43,7 @@ object ReplyThreadSendAndRequestMsgPage extends BrowserDriver with BasePage {
 
   def getErrorMessageTextBox: String =
     getText(messageBoxErrorLocator).split("\n").last.trim
+
+  def getCheckYourAnswersPage: String = getText(checkYourAnswersPageTitleLocator)
 
 }
