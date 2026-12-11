@@ -18,6 +18,7 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Wait}
 import org.openqa.selenium.{By, JavascriptExecutor, WebDriver, WebElement}
+import org.scalatest.matchers.must.Matchers.mustBe
 import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.driver.BrowserDriver
@@ -84,5 +85,15 @@ trait BasePage extends PageObject with BrowserDriver {
     }
 
   }
+
+  def getListOfFileNames(selector: By): Seq[String] =
+    driver
+      .findElements(selector)
+      .asScala
+      .map(_.getText.trim)
+      .toSeq
+
+  def assertTextOnPage(locator: By, text: String): Unit =
+    getElement(locator).getText mustBe text
 
 }

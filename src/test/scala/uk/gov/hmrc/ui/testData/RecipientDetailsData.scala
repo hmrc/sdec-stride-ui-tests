@@ -23,7 +23,7 @@ object RecipientDetailsData {
 
   val recipientDetailsData: TableFor5[String, String, String, String, String] = Table(
     ("firstName", "lastName", "recipientEmail", "mobileNumber", "niNumber"),
-    ("TestFirst", "TestLast", "Test1@example.com", "07730900982", "AA123456B"),
+    ("CustomerFirstname", "CustomerLastname", "customer@example.com", "07730900982", "AA123456B"),
     ("!@£$%^", "TestLast", "Test2@example.com", "07720900982", "AA123456C"),
     ("TestFirst", "AASSDDFFGGHHJJKKLLTTYYUUIIOOPP", "Test3@example.com", "07710900982", "AA123456B"),
     ("TestFirst", "TestLast", "test.com", "07700800982", "AA123456B"),
