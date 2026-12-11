@@ -41,8 +41,18 @@ object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
   val copyThreadLinkLocator:      By = By.cssSelector("#sidebar-copy-thread-link a.govuk-link")
   val changeDeadlineLinkLocator:  By = By.cssSelector("#sidebar-deadlines a.govuk-link")
   val removeAccessButtonLocator:  By = By.cssSelector("#sidebar-remove-customer-access a")
+  val threadHistoryLocator:       By =
+    By.cssSelector("#thread-history-accordion .govuk-accordion__section-heading-text-focus")
+  val toggleShowHideLocator:     By = By.cssSelector("#thread-history-accordion .govuk-accordion__section-toggle-text")
+  val readByCustomerNameLocator: By = By.cssSelector("#thread-history-accordion-content-1 .hmrc-timeline__event-title")
+  val dateTimeLineLocator:       By = By.cssSelector("#thread-history-accordion-content-1 .hmrc-timeline__event-meta")
 
-  def getCustomerName: String = getText(customerNameLocator)
+  def getThreadHistoryTitle: String = getText(threadHistoryLocator)
+  def clickShowHideToggle(): Unit   = click(toggleShowHideLocator)
+  def getReadByCustomerName: String = getText(customerNameLocator)
+  def getCustomerName:       String = getText(customerNameLocator)
+  def getReadByDateTimeline: String = getText(dateTimeLineLocator)
+  def getFileRequestedDate:  String = getText(fileRequestedDateLocator)
 
   def getFilesRequestedBanner: String = getText(filesRequestedBannerLocator)
 
@@ -66,10 +76,7 @@ object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
 
   def getFileRequestedText: String = getText(fileRequestedTextLocator)
 
-  def getFileRequestedDate: String = getText(fileRequestedDateLocator)
-
-  def expectedFileRequestedDate: String =
-    LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
+  def getFileRequestedDateCustomer: String = getText(fileRequestedDateLocator)
 
   def getCreatedDate: String = getText(createdDateLocator)
 
