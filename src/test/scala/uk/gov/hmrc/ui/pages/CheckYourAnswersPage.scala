@@ -26,12 +26,17 @@ object CheckYourAnswersPage extends BrowserDriver with BasePage {
   val checkSummaryLocator:      By = By.cssSelector("dl.govuk-summary-list > .govuk-summary-list__row")
   val keyCheckSummaryLocator:   By = By.cssSelector("dt.govuk-summary-list__key")
   val valueCheckSummaryLocator: By = By.cssSelector("dd.govuk-summary-list__value")
+  val warningTextLocator:       By = By.cssSelector(".govuk-warning-text__text")
 
   def getSummaryRows: Seq[WebElement] = getElements(checkSummaryLocator)
 
   def getKeyRows:                     String = getText(keyCheckSummaryLocator)
   def clickConfirmAndSendButton():    Unit   = click(confirmAndSendButtonLocator)
   def getCheckYourAnswersPageLocator: String = getTitle
+
+  def getResponseDeadLine30Days(): String = checkReplyDatePlusNoOfDays(30);
+
+  def getWarningText: String = getText(warningTextLocator).replace("warning", "").trim
 
   def getSummaryData: Map[String, String] =
     getSummaryRows
