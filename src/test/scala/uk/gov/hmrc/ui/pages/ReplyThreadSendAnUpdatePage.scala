@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object ReplyThreadSendAnUpdatePage extends BrowserDriver with BasePage {
 
-  val sendAndUpdateHeadingLocator:  By = By.cssSelector(".govuk-heading-l")
+  val sendAndUpdateHeadingLocator:  By = By.cssSelector("#main-content h1.govuk-heading-l")
   val addMessageDetailsLocator:     By = By.id("message")
   val characterCountMessageLocator: By =
     By.cssSelector("govuk-hint govuk-character-count__message govuk-character-count__status")
