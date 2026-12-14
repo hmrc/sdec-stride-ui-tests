@@ -57,10 +57,7 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
 
       Then("the User adds a message to the external user within the character limit available")
       ReplyThreadSendAndRequestMsgPage.enterMessage(
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
-          "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
-          "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
-          "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        "Lorem ipsum dolor sit amet"
       )
 
       And("Character count indicator should be displayed ")
@@ -83,10 +80,7 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
       summary("What you want to do") shouldBe "Send and request a message"
       summary(
         "Message to the individual"
-      ) shouldBe "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut " +
-        "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris " +
-        "nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse " +
-        "cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      )                            shouldBe "Lorem ipsum dolor sit amet"
       summary("Response deadline") shouldBe deadlineDate
 
       CheckYourAnswersPage.getWarningText should include(

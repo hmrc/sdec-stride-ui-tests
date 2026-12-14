@@ -129,7 +129,11 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
       CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
       CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
-    }
+      And("Request Read by External user is displayed with date and time in thread history")
+      CreationConfirmationReqFileOnlyPage.clickShowHideToggle()
+      CreationConfirmationReqFileOnlyPage.getReadByCustomerName shouldBe "CustomerFirstname CustomerLastname"
+      CreationConfirmationReqFileOnlyPage.getReadByDateTimeline shouldBe "2 December 2026 at 16:24"
 
+    }
   }
 }
