@@ -76,6 +76,9 @@ object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
 
   def getFileRequestedText: String = getText(fileRequestedTextLocator)
 
+  def expectedFileRequestedDate: String =
+    LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
+
   def getFileRequestedDateCustomer: String = getText(fileRequestedDateLocator)
 
   def getCreatedDate: String = getText(createdDateLocator)

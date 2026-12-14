@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.specs.BaseSpec
-import uk.gov.hmrc.ui.specs.tags.SoloTests
+import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
 class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropertyChecks {
@@ -45,7 +45,7 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
 
     Scenario(
       "The Stride User Navigates to Workspace Page to send and request a message to the Existing Thread",
-      SoloTests
+      AcceptanceTests
     ) {
 
       When("the user chooses the option Send and request message to the customer")
