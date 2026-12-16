@@ -68,6 +68,7 @@ class CreateThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyChec
             "the User navigates to What do you want to do page and clicks on submit button without selecting the options"
           )
           CreateThreadPage.getWhatDoYouWantToDoHeading shouldBe "What do you want to do?"
+          CreateThreadPage.clearThreadTypeSelection()
           CreateThreadPage.clickSubmitButton()
 
           Then("the user receives an error message")

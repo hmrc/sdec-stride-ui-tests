@@ -86,6 +86,12 @@ trait BasePage extends PageObject with BrowserDriver {
 
   }
 
+  def threadTypeRadios(locator: By): List[WebElement] =
+    driver.findElements(locator).asScala.toList
+
+  def uncheck(radio: WebElement): Unit =
+    driver.asInstanceOf[JavascriptExecutor].executeScript("arguments[0].checked = false;", radio)
+
   def getListOfFileNames(selector: By): Seq[String] =
     driver
       .findElements(selector)
