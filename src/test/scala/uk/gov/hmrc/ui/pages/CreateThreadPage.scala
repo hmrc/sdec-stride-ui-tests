@@ -15,7 +15,8 @@
  */
 
 package uk.gov.hmrc.ui.pages
-import org.openqa.selenium.{By, WebElement}
+import org.openqa.selenium.By
+import org.openqa.selenium.WebElement
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object CreateThreadPage extends BrowserDriver with BasePage {
@@ -32,6 +33,7 @@ object CreateThreadPage extends BrowserDriver with BasePage {
   val sendAndReqFilesLocator:               By = By.id("threadType_2")
   val backLinkLocator:                      By = By.cssSelector(".govuk-back-link")
   val insufficientRoleLocator:              By = By.cssSelector("#main-content > h1")
+  val threadTypeRadiosLocator:              By = By.cssSelector("input.govuk-radios__input[name='threadType']")
 
   def getCreateThreadButton:                    WebElement = getElement(createThreadButtonLocator)
   def getWorkspaceHeading:                      String     = getText(workspaceHeadingLocator)
@@ -49,4 +51,6 @@ object CreateThreadPage extends BrowserDriver with BasePage {
   def clickSubmitButton():                      Unit       = click(submitButtonLocator)
   def clickBackLink():                          Unit       = click(backLinkLocator)
   def getInsufficientRole():                    String     = getText(insufficientRoleLocator)
+  def clearThreadTypeSelection():               Unit       = threadTypeRadios(threadTypeRadiosLocator).foreach(uncheck)
+
 }
