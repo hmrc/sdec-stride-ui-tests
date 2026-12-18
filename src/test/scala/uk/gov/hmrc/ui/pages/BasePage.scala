@@ -23,11 +23,11 @@ import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-import java.time.Duration
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.{Duration, LocalDate, LocalDateTime}
 import java.util.Locale
 import scala.jdk.CollectionConverters.*
+import scala.util.chaining.scalaUtilChainingOps
 
 trait BasePage extends PageObject with BrowserDriver {
 
@@ -101,5 +101,16 @@ trait BasePage extends PageObject with BrowserDriver {
 
   def assertTextOnPage(locator: By, text: String): Unit =
     getElement(locator).getText mustBe text
+
+  def fileSubmissionDeadlineDate: String =
+    LocalDateTime.now().plusDays(14).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH))
+
+  def expectedSystemDate: String =
+    LocalDateTime
+      .now()
+      .minusSeconds(2)
+      .format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
+      .trim
+      .tap(println)
 
 }

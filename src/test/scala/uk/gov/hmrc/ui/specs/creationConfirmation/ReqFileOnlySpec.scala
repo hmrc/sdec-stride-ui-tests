@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.specs.creationConfirmation
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, getListOfFileNames}
+import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedSystemDate, fileSubmissionDeadlineDate, getListOfFileNames}
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
@@ -97,7 +97,7 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
       CreationConfirmationReqFileOnlyPage.filesRequestedBannerIsNotDisplayed("File(s) requested")*/
 
       Then("Requested file names are listed alongside the submission deadline instructions in the blue callout panel")
-      CreationConfirmationReqFileOnlyPage.getFileSubmissionInstructionText shouldBe "The following must be provided by " + CreationConfirmationReqFileOnlyPage.fileSubmissionDeadlineDate
+      CreationConfirmationReqFileOnlyPage.getFileSubmissionInstructionText shouldBe "The following must be provided by " + fileSubmissionDeadlineDate
       getListOfFileNames(CreationConfirmationReqFileOnlyPage.listOfFileNamesLocator) shouldBe Seq(
         "P60",
         "Birth certificate",
@@ -106,10 +106,8 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
 
       And("Files requested date matches 'Created' date, both reflecting the current system date")
       assertTextOnPage(CreationConfirmationReqFileOnlyPage.fileRequestedTextLocator, "File(s) requested by HMRC")
-//      assertTextOnPage(
-//        CreationConfirmationReqFileOnlyPage.fileRequestedDateLocator,
-//        CreationConfirmationReqFileOnlyPage.expectedFileRequestedDate
-//      )
+      CreationConfirmationReqFileOnlyPage.getFileRequestedDate shouldBe expectedSystemDate
+      CreationConfirmationReqFileOnlyPage.getFileRequestedDate   should include(
       CreationConfirmationReqFileOnlyPage.getFileRequestedDate should include(
         CreationConfirmationReqFileOnlyPage.getCreatedDate
       )
