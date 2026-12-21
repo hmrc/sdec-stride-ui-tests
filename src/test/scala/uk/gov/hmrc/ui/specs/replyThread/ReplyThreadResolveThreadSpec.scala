@@ -43,13 +43,21 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
 
   Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
 
-    Scenario("The Stride User Navigates to Workspace Page to reply to the Existing Thread", AcceptanceTests) {
+    Scenario("Stride User Navigates to Workspace Page to reply to the Existing Thread and responds to resolve thread with YES message ", SoloTests) {
 
       When("the user chooses the option to resolve thread to the customer")
       ReplyThreadPage.clickResolveThreadRadioButton()
       ReplyThreadPage.clickSubmitButton()
 
-      Then("the user is navigated to the  next page ")
+      Then("the user is navigated to the Do you want to add a message ? page and checks YES")
+
+      ResolveThreadPage.getPageTitle shouldBe "Do you want to add a message?"
+      ResolveThreadPage.clickYesWriteMessage()
+      ResolveThreadPage.enterMessage("Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill. Reading ten pages before bed or practising a tricky chord for five minutes keeps momentum alive on tired days, when an hour-long session would feel impossible. Over a few months, those low-friction routines compound into real confidence—not because you never miss a day, but because coming back feels easy.")
+
+
+      And("the user is navigated to the Check your Answers page ")
+
 
     }
   }

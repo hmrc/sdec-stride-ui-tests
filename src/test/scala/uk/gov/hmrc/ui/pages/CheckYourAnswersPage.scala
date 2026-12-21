@@ -22,7 +22,6 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 object CheckYourAnswersPage extends BrowserDriver with BasePage {
 
   val confirmAndSendButtonLocator: By = By.cssSelector("button.govuk-button")
-
   val checkSummaryLocator:      By = By.cssSelector("dl.govuk-summary-list > .govuk-summary-list__row")
   val keyCheckSummaryLocator:   By = By.cssSelector("dt.govuk-summary-list__key")
   val valueCheckSummaryLocator: By = By.cssSelector("dd.govuk-summary-list__value")
