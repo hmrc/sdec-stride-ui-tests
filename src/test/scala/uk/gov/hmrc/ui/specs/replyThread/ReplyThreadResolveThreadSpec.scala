@@ -86,6 +86,15 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
       CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true
       CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
       CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
+      Then("the user is navigated to the Do you want to add a message ? page and checks YES")
+
+      ResolveThreadPage.getPageTitle shouldBe "Do you want to add a message?"
+      ResolveThreadPage.clickYesWriteMessage()
+      ResolveThreadPage.enterMessage("Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill. Reading ten pages before bed or practising a tricky chord for five minutes keeps momentum alive on tired days, when an hour-long session would feel impossible. Over a few months, those low-friction routines compound into real confidence—not because you never miss a day, but because coming back feels easy.")
+
+
+      And("the user is navigated to the Check your Answers page ")
+
 
       summary("What you want to do")      shouldBe "Resolve thread"
       summary("Include your own message") shouldBe "Yes"
