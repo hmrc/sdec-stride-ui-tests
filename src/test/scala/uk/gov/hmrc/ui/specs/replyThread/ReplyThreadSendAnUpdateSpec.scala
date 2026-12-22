@@ -112,6 +112,7 @@ class ReplyThreadSendAnUpdateSpec extends BaseSpec with TableDrivenPropertyCheck
         "Stride user views 'Update sent' banner with the correct customer details on 'Thread update confirmation' page"
       )
       // below is static url as through navigation expected screen is not appearing
+      Thread.sleep(5000)
       AuthLoginPage.navigateReplySendUpdateConfirmationPage()
       // below line commented - dev fix is needed
       // ReplyThreadSendAnUpdatePage.getSendUpdateConfirmationBanner shouldBe "Update sent"
