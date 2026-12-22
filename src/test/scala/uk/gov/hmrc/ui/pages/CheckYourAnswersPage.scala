@@ -34,7 +34,7 @@ object CheckYourAnswersPage extends BrowserDriver with BasePage {
   def clickConfirmAndSendButton():    Unit   = click(confirmAndSendButtonLocator)
   def getCheckYourAnswersPageLocator: String = getTitle
 
-  def getResponseDeadLine30Days(): String = checkReplyDatePlusNoOfDays(30);
+  def getResponseDeadLine30Days: String = checkReplyDatePlusNoOfDays(30);
 
   def getWarningText: String = getText(warningTextLocator).replace("warning", "").trim
 

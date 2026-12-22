@@ -19,6 +19,8 @@ package uk.gov.hmrc.ui.specs.replyThread
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
+import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedDateInThreadHistoryOneDayInThePast, expectedSystemDate, getListOfFileNames}
+import uk.gov.hmrc.ui.pages.ReplyReqFileOnlyPage.fileSubmissionDeadlineDate
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
@@ -38,20 +40,83 @@ class ReplyThreadReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks
       CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
       AuthLoginPage.navigateToReplyThreadPage()
 
+      And(
+        "Stride user navigates to 'Request Files' creation page by selecting 'Request files only' option on 'Thread Response Options' page"
+      )
+      ReplyThreadPage.clickReqFilesOnlyRadioButton()
+      ReplyThreadPage.clickContinueButton()
+    // ReplyThreadPage.getRequesFilesHeading shouldBe "Request Files"    --- need to add this after page is ready
+    // here will be 'Thread View Structure' page : not developed yet
     }
   }
 
-  Feature("Internal User Journey - Reply to existing thread for Request only spec journey") {
+  Feature("Internal User Journey - Reply to existing thread for 'Request Files Only' journey") {
 
-    Scenario("The Stride User Navigates to Workspace Page to reply to the Existing Thread", AcceptanceTests) {
+    Scenario(
+      "Additional Requested files details are correctly captured on 'Thread Update Confirmation' page",
+      AcceptanceTests
+    ) {
 
-      When("the user chooses the option to request files from the customer")
-      ReplyThreadPage.clickReqFilesOnlyRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      When("Stride user is navigated to the 'Request Files Creation' page")
+      // here there are three pages for file requested reply journey - 'Thread Details & Check your answer page' are not yet implemented
 
-      Then("the user is navigated to the next page ")
+      Then(
+        "Stride user views 'File(s) requested' banner with the correct customer details on 'Thread update confirmation' page"
+      )
+      ReplyReqFileOnlyPage.getFileRequestedConfirmationBanner shouldBe "File(s) requested"
+      ReplyReqFileOnlyPage.getCustomerName                    shouldBe "CustomerFirstname CustomerLastname"
+      ReplyReqFileOnlyPage.getCustomerThreadReferenceNumber   shouldBe "Thread reference number: KL897865432213"
+
+      And("Requested file names are listed alongside the submission deadline instructions in the blue callout panel")
+      ReplyReqFileOnlyPage.getFileSubmissionInstructionText shouldBe "The following must be provided by " + fileSubmissionDeadlineDate
+      getListOfFileNames(ReplyReqFileOnlyPage.listOfFileNamesLocator) shouldBe Seq(
+        "P45"
+      )
+
+      And("Files requested date matches 'Created' date, both reflecting the current system date")
+      assertTextOnPage(ReplyReqFileOnlyPage.fileRequestedTextLocator, "File(s) requested by HMRC")
+      ReplyReqFileOnlyPage.getFileRequestedDate shouldBe expectedSystemDate
+      ReplyReqFileOnlyPage.getFileRequestedDate   should include(
+        ReplyReqFileOnlyPage.getCreatedDate
+      )
+
+      And("Files submission date same as 'Next Response due' date with response summery")
+      assertTextOnPage(
+        ReplyReqFileOnlyPage.fileSubmissionDeadlineDateLocator,
+        ReplyReqFileOnlyPage.getNextResponseDueDate
+      )
+      assertTextOnPage(
+        ReplyReqFileOnlyPage.responseSummeryByStrideUserLocator,
+        "Please provide your P45 for the current tax year."
+      )
 
     }
+
+    Scenario("'Thread History' correctly captured on 'Thread Update Confirmation' page", AcceptanceTests) {
+
+      // here will be 'Thread View Structure' page : not developed yet
+
+      When("Stride user is navigated to the 'Request Files Creation' page ")
+      // here there are two pages for reply journey - 'Thread Details & Check your answer page' are not yet implemented
+
+      Then("Stride user can view 'Thread history' by clicking 'Show' button")
+      ReplyReqFileOnlyPage.clickThreadHistoryShowButton()
+      ReplyReqFileOnlyPage.getFileSubmissionInstructionText shouldBe "The following must be provided by " + fileSubmissionDeadlineDate
+      getListOfFileNames(ReplyReqFileOnlyPage.listOfFileNamesInThreadHistoryLocator) shouldBe Seq(
+        "Proof of address"
+      )
+      assertTextOnPage(
+        ReplyReqFileOnlyPage.responseSummeryMessageInThreadHistoryLocator,
+        "Please provide proof of your current address"
+      )
+
+      And("In the 'Thread History' file requested timeline should be backdated")
+      ReplyReqFileOnlyPage.getFileRequestedDateInThreadHistory should include(
+        expectedDateInThreadHistoryOneDayInThePast()
+      )
+
+    }
+
   }
 
 }

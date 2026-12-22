@@ -40,7 +40,7 @@ class InsufficientRoleTestSpec extends BaseSpec with TableDrivenPropertyChecks {
         AuthLoginPage.clickSubmitButton()
 
         Then("the User views Workspace Navigation page a Create thread button is displayed")
-        CreateThreadPage.getInsufficientRole() shouldBe "Insufficient Role"
+        CreateThreadPage.getInsufficientRole shouldBe "Insufficient Role"
 
       }
 

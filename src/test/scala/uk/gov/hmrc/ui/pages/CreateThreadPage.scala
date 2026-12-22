@@ -50,7 +50,7 @@ object CreateThreadPage extends BrowserDriver with BasePage {
   def getErrorResponseWhenNoRadioButtonClicked: String     = getText(errorWhenNoRadioButtonClickedLocator)
   def clickSubmitButton():                      Unit       = click(submitButtonLocator)
   def clickBackLink():                          Unit       = click(backLinkLocator)
-  def getInsufficientRole():                    String     = getText(insufficientRoleLocator)
+  def getInsufficientRole:                      String     = getText(insufficientRoleLocator)
   def clearThreadTypeSelection():               Unit       = threadTypeRadios(threadTypeRadiosLocator).foreach(uncheck)
 
 }

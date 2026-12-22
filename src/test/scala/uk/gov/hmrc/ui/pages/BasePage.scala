@@ -23,15 +23,27 @@ import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-import java.time.Duration
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.{Duration, LocalDate, LocalDateTime}
 import java.util.Locale
 import scala.jdk.CollectionConverters.*
+import scala.util.chaining.scalaUtilChainingOps
 
 trait BasePage extends PageObject with BrowserDriver {
 
   override implicit def driver: WebDriver = Driver.instance
+
+  val enterMessageLocator:              By   = By.id("message")
+  def enterMessage(addMessage: String): Unit = sendKeys(enterMessageLocator, addMessage)
+
+  val characterCountMessageLocator: By =
+    By.cssSelector("govuk-hint govuk-character-count__message govuk-character-count__status")
+
+  def getCharacterCountMessageText: String = getText(characterCountMessageLocator)
+
+  def isCharacterCountMessageDisplayed(message: String): Boolean =
+    getElements(characterCountMessageLocator)
+      .exists(_.getText.contains(message))
 
   def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(5))
@@ -101,5 +113,19 @@ trait BasePage extends PageObject with BrowserDriver {
 
   def assertTextOnPage(locator: By, text: String): Unit =
     getElement(locator).getText mustBe text
+
+  def expectedSystemDate: String =
+    LocalDateTime
+      .now()
+      .minusSeconds(2)
+      .format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
+      .trim
+      .tap(println)
+
+  def expectedDateInThreadHistoryOneDayInThePast(): String =
+    LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
+
+  def expectedDateInThreadHistoryTwoDaysInThePast(): String =
+    LocalDateTime.now().minusDays(2).format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
 
 }
