@@ -37,7 +37,7 @@ object ReplyThreadPage extends BrowserDriver with BasePage {
   def clickSendAnUpdateRadioButton():           Unit   = clickRadioButton(sendAnUpdateLocator)
   def clickSendAndReqAMessageRadioButton():     Unit   = clickRadioButton(sendAndReqAMessageLocator)
   def clickResolveThreadRadioButton():          Unit   = clickRadioButton(resolveThreadLocator)
-  def clickSubmitButton():                      Unit   = click(continueButtonLocator)
+  def clickContinueButton():                    Unit   = click(continueButtonLocator)
   def getErrorResponseWhenNoRadioButtonClicked: String = getText(errorWhenNoRadioButtonClickedLocator)
   def clickBackLink():                          Unit   = click(backLinkLocator)
 }

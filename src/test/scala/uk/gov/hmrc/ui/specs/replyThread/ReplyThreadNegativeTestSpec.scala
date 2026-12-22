@@ -19,6 +19,7 @@ package uk.gov.hmrc.ui.specs.replyThread
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
+import uk.gov.hmrc.ui.pages.AuthLoginPage.isCharacterCountMessageDisplayed
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
@@ -50,7 +51,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
       When("the HMRC user request files to the customer")
       ReplyThreadPage.clickSendAndReqAMessageRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       And("the HMRC user is navigated to the 'Send and request message page ")
       ReplyThreadSendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
@@ -71,7 +72,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
       When("the HMRC user request files to the customer")
       ReplyThreadPage.clickSendAndReqAMessageRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       And("the HMRC user is navigated to the 'Send and request message page ")
       ReplyThreadSendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
@@ -94,7 +95,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
       When(
         "the user has not clicked on any of the options provided and clicks continue "
       )
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       Then("the user gets an error message ")
       ReplyThreadPage.getErrorResponseWhenNoRadioButtonClicked shouldBe "Select what you need to do"
@@ -105,7 +106,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
       When("the user request files to the customer")
       ReplyThreadPage.clickSendAnUpdateRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       And("the user is navigated to the 'Send an Update page ")
       ReplyThreadSendAnUpdatePage.getSendAndUpdateHeading shouldBe "Send an update"
@@ -125,7 +126,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
       When("the user request files to the customer")
       ReplyThreadPage.clickSendAnUpdateRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       And("the user is navigated to the 'Send an Update page ")
       ReplyThreadSendAnUpdatePage.getSendAndUpdateHeading shouldBe "Send an update"
@@ -136,7 +137,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
       )
 
       Then("Character count validation error should be displayed ")
-      ReplyThreadSendAnUpdatePage.isCharacterCountMessageDisplayed("You have 1 character too many")
+      isCharacterCountMessageDisplayed("You have 1 character too many")
 
     }
 
@@ -147,7 +148,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
       When("the user request files to the customer")
       ReplyThreadPage.clickSendAnUpdateRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       And("the user is navigated to the 'Send an Update page ")
       ReplyThreadSendAnUpdatePage.getSendAndUpdateHeading shouldBe "Send an update"
@@ -158,7 +159,7 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
       )
 
       Then("Character count validation error should be displayed ")
-      ReplyThreadSendAnUpdatePage.isCharacterCountMessageDisplayed("You have 1 character remaining")
+      isCharacterCountMessageDisplayed("You have 1 character remaining")
 
     }
   }

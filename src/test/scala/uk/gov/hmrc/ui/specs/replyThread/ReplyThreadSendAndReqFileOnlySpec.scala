@@ -50,7 +50,7 @@ class ReplyThreadSendAndReqFileOnlySpec extends BaseSpec with TableDrivenPropert
 
       When("the HMRC user request files to the customer")
       ReplyThreadPage.clickSendAndReqFilesRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       Then("the HMRC user is navigated to the next page ")
 

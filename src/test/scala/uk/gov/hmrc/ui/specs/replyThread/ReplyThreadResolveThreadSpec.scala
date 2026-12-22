@@ -50,7 +50,7 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
 
       When("the user chooses the option to resolve thread to the customer")
       ReplyThreadPage.clickResolveThreadRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      ReplyThreadPage.clickContinueButton()
 
       Then("the user is navigated to the Do you want to add a message ? page and checks YES")
 

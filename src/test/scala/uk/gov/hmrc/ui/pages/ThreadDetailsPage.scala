@@ -24,6 +24,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 object ThreadDetailsPage extends BrowserDriver with BasePage {
+
+  val threadDetailPageTitleLocator: By = By.cssSelector("h1.govuk-heading-l")
   val threadDetailPageTitleLocator: By = By.cssSelector("h1.govuk-heading-l")
 
   val addMessageDetailsLocator:        By = By.id("message")
