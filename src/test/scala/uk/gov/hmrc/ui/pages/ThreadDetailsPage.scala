@@ -25,7 +25,7 @@ import java.util.Locale
 
 object ThreadDetailsPage extends BrowserDriver with BasePage {
 
-  val threadDetailPageTitleLocator: By = By.cssSelector("h1.govuk-heading-l")
+  val threadDetailPageTitleLocator:    By = By.cssSelector("h1.govuk-heading-l")
   val clickSubmitButtonLocator:        By = By.cssSelector("button.govuk-button[type='submit']")
   val remainingCharactersLeftLocator:  By = By.cssSelector("#message ~ .govuk-character-count__status")
   val overTheLimitCharLinkLocator:     By = By.xpath("//a[@href='#message' and contains(text(), 'Message must be')]")

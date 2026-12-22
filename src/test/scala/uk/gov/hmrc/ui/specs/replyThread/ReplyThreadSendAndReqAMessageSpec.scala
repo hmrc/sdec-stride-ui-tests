@@ -76,7 +76,7 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
         "Stride user can view all the information entered on previous pages correctly captured on 'Check your answer' page"
       )
       ReplyThreadSendAndRequestMsgPage.getCheckYourAnswersPage shouldBe "Check your answers"
-      val deadlineDate = CheckYourAnswersPage.getResponseDeadLine30Days()
+      val deadlineDate = CheckYourAnswersPage.getResponseDeadLine30Days
       val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
       summary("What you want to do") shouldBe "Send and request a message"
       summary(

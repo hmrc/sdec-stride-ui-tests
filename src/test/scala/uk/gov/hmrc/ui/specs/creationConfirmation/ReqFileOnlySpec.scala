@@ -127,7 +127,7 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
       CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
       CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
-      /*
+      /* When navigation to Thread History page is implemented will need below code
       And("Request Read by External user is displayed with date and time in thread history")
       CreationConfirmationReqFileOnlyPage.clickShowHideToggle()
       CreationConfirmationReqFileOnlyPage.getReadByCustomerName shouldBe "CustomerFirstname CustomerLastname"

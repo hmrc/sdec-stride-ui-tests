@@ -144,6 +144,7 @@ class ReplyThreadSendAnUpdateSpec extends BaseSpec with TableDrivenPropertyCheck
       CheckYourAnswersPage.clickConfirmAndSendButton()
 
       Then("Stride user can view 'Thread history' by clicking 'Show' button")
+      // Below wait time will be removed once navigation to 'Send an update' page is implemented, currently using static url and while navigating it throw intermittent failure as thread ref num is different
       Thread.sleep(5000)
       AuthLoginPage.navigateReplySendUpdateConfirmationPage()
       ReplyThreadSendAnUpdatePage.clickThreadHistoryShowButton()
