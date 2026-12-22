@@ -43,7 +43,7 @@ object ReplyReqFileOnlyPage extends BrowserDriver with BasePage {
   val removeAccessButtonLocator: By = By.cssSelector("#sidebar-remove-customer-access a")
   val threadHistoryLocator:      By =
     By.cssSelector("#thread-history-accordion .govuk-accordion__section-heading-text-focus")
-  val threadHistoryShowButton: By = By.cssSelector(".govuk-accordion__section-toggle-text")
+  val threadHistoryShowButton:               By = By.cssSelector(".govuk-accordion__section-toggle-text")
   val listOfFileNamesInThreadHistoryLocator: By =
     By.cssSelector("#thread-history-accordion-content-1 .sdec-event-panel ul li")
 
@@ -57,7 +57,7 @@ object ReplyReqFileOnlyPage extends BrowserDriver with BasePage {
   def getCustomerThreadReferenceNumber:   String = getText(customerThreadReferenceLocator)
   def getFileRequestedConfirmationBanner: String = getText(fileRequestedBannerLocator)
   def getFileSubmissionInstructionText:   String = getText(fileSubmissionInstructionTextLocator)
-  
+
   def getCreatedDate: String = getText(createdDateLocator)
 
   def getNextResponseDueDate: String = getText(nextResponseDueDateLocator)
@@ -67,12 +67,11 @@ object ReplyReqFileOnlyPage extends BrowserDriver with BasePage {
 
   def clickThreadHistoryShowButton(): Unit = click(threadHistoryShowButton)
 
-  def expectedFileRequestedDateInThreadHistory(): String =
-    LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
-
   def getFileRequestedDateInThreadHistory: String = getText(fileRequestedDateInThreadHistoryLocator)
 
-
   def getFileRequestedDate: String = getText(fileRequestedDateLocator).split("at")(0).trim
+
+  def fileSubmissionDeadlineDate: String =
+    LocalDateTime.now().plusDays(14).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH))
 
 }

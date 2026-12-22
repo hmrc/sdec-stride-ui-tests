@@ -19,8 +19,8 @@ package uk.gov.hmrc.ui.specs.replyThread
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedSystemDate, fileSubmissionDeadlineDate, getListOfFileNames}
-import uk.gov.hmrc.ui.pages.ReplyReqFileOnlyPage.expectedFileRequestedDateInThreadHistory
+import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedDateInThreadHistoryOneDayInThePast, expectedSystemDate, getListOfFileNames}
+import uk.gov.hmrc.ui.pages.ReplyReqFileOnlyPage.fileSubmissionDeadlineDate
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
@@ -40,19 +40,25 @@ class ReplyThreadReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks
       CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
       AuthLoginPage.navigateToReplyThreadPage()
 
+      And(
+        "Stride user navigates to 'Request Files' creation page by selecting 'Request files only' option on 'Thread Response Options' page"
+      )
+      ReplyThreadPage.clickReqFilesOnlyRadioButton()
+      ReplyThreadPage.clickContinueButton()
+    // ReplyThreadPage.getRequesFilesHeading shouldBe "Request Files"    --- need to add this after page is ready
+    // here will be 'Thread View Structure' page : not developed yet
     }
   }
 
   Feature("Internal User Journey - Reply to existing thread for 'Request Files Only' journey") {
 
-    Scenario("Requested files details are correctly captured on 'Thread Update Confirmation' page", AcceptanceTests) {
+    Scenario(
+      "Additional Requested files details are correctly captured on 'Thread Update Confirmation' page",
+      AcceptanceTests
+    ) {
 
-      When("Stride user chooses the option to request files from the customer")
-      ReplyThreadPage.clickReqFilesOnlyRadioButton()
-      ReplyThreadPage.clickSubmitButton()
-
-      And("Stride user is navigated to the next page ")
-      // here there are two pages for reply journey - 'Thread Details & Check your answer page' are not yet implemented
+      When("Stride user is navigated to the 'Request Files Creation' page")
+      // here there are three pages for file requested reply journey - 'Thread Details & Check your answer page' are not yet implemented
 
       Then(
         "Stride user views 'File(s) requested' banner with the correct customer details on 'Thread update confirmation' page"
@@ -88,11 +94,9 @@ class ReplyThreadReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks
 
     Scenario("'Thread History' correctly captured on 'Thread Update Confirmation' page", AcceptanceTests) {
 
-      When("Stride user chooses the option to request files from the customer")
-      ReplyThreadPage.clickReqFilesOnlyRadioButton()
-      ReplyThreadPage.clickSubmitButton()
+      // here will be 'Thread View Structure' page : not developed yet
 
-      And("Stride user is navigated to the next page ")
+      When("Stride user is navigated to the 'Request Files Creation' page ")
       // here there are two pages for reply journey - 'Thread Details & Check your answer page' are not yet implemented
 
       Then("Stride user can view 'Thread history' by clicking 'Show' button")
@@ -108,7 +112,7 @@ class ReplyThreadReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks
 
       And("In the 'Thread History' file requested timeline should be backdated")
       ReplyReqFileOnlyPage.getFileRequestedDateInThreadHistory should include(
-        expectedFileRequestedDateInThreadHistory()
+        expectedDateInThreadHistoryOneDayInThePast()
       )
 
     }

@@ -19,7 +19,8 @@ package uk.gov.hmrc.ui.specs.creationConfirmation
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedSystemDate, fileSubmissionDeadlineDate, getListOfFileNames}
+import uk.gov.hmrc.ui.pages.AuthLoginPage.{assertTextOnPage, expectedSystemDate, getListOfFileNames}
+import uk.gov.hmrc.ui.pages.ReplyReqFileOnlyPage.fileSubmissionDeadlineDate
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.{RecipientDetailsData, StrideUserLoginData}
