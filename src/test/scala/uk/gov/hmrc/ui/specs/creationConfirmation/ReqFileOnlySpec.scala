@@ -128,11 +128,12 @@ class ReqFileOnlySpec extends BaseSpec with TableDrivenPropertyChecks {
       CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
       CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
+      /* When navigation to Thread History page is implemented will need below code
       And("Request Read by External user is displayed with date and time in thread history")
-//   Commenting out this section as thread history is not present. It seems this change is removed/replaced by this ticket implementation. Need to get it back by devs
-//      CreationConfirmationReqFileOnlyPage.clickShowHideToggle()
-//      CreationConfirmationReqFileOnlyPage.getReadByCustomerName shouldBe "CustomerFirstname CustomerLastname"
-//      CreationConfirmationReqFileOnlyPage.getReadByDateTimeline shouldBe "2 December 2026 at 16:24"
+      CreationConfirmationReqFileOnlyPage.clickShowHideToggle()
+      CreationConfirmationReqFileOnlyPage.getReadByCustomerName shouldBe "CustomerFirstname CustomerLastname"
+      CreationConfirmationReqFileOnlyPage.getReadByDateTimeline shouldBe "2 December 2026 at 16:24"
+       */
 
     }
   }

@@ -25,10 +25,7 @@ import java.util.Locale
 
 object ReplyThreadSendAndRequestMsgPage extends BrowserDriver with BasePage {
 
-  val sendAndRequestMsgHeadingLocator: By = By.cssSelector("#main-content h1.govuk-heading-l")
-  // val addWriteMessageLocator:          By = By.id("message")
-  /*  val characterCountMessageLocator:    By =
-     By.cssSelector("govuk-hint govuk-character-count__message govuk-character-count__status")*/
+  val sendAndRequestMsgHeadingLocator:                     By = By.cssSelector("#main-content h1.govuk-heading-l")
   val warningTextLocator:                                  By = By.cssSelector(".govuk-warning-text__text")
   val continueButtonLocator:                               By = By.cssSelector(".govuk-button")
   val messageBoxErrorLocator:                              By = By.cssSelector("#message-error")
@@ -62,14 +59,9 @@ object ReplyThreadSendAndRequestMsgPage extends BrowserDriver with BasePage {
     By.cssSelector("#thread-history-accordion-content-1 .sdec-event-panel ul li")
 
   def getSendAndReqAMsgTitle: String = getText(sendAndRequestMsgHeadingLocator)
-  // def enterMessage(addMessage: String):              Unit    = sendKeys(addWriteMessageLocator, addMessage)
-  // def getCharacterCountMessageText:                  String  = getText(characterCountMessageLocator)
-  def getWarningText:        String = getText(warningTextLocator).replace("warning", "").trim
-  def clickContinueButton(): Unit   = click(continueButtonLocator)
-  def getDateErrorMessage:   String = getText(dateErrorMessageLocator).split("\n").last.trim
-  /*  def isCharacterCountMsgDisplayed(message: String): Boolean =
-    getElements(characterCountMessageLocator)
-      .exists(_.getText.contains(message))*/
+  def getWarningText:         String = getText(warningTextLocator).replace("warning", "").trim
+  def clickContinueButton():  Unit   = click(continueButtonLocator)
+  def getDateErrorMessage:    String = getText(dateErrorMessageLocator).split("\n").last.trim
 
   def getErrorMessageTextBox: String =
     getText(messageBoxErrorLocator).split("\n").last.trim
