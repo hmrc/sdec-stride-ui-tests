@@ -41,14 +41,16 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
     }
   }
 
-  Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
+  Feature(
+    "Resolve thread journey for an existing thread and confirm the updates on resolved thread in Confirmation page"
+  ) {
 
     Scenario(
-      "Stride User Navigates to Workspace Page to reply to the Existing Thread and responds to resolve thread with YES message ",
-      SoloTests
+      "The Stride User Navigates chooses an existing thread, resolves thread and confirms changes on Resolve Thread - Thread Update Confirmation & View screen ",
+      AcceptanceTests
     ) {
 
-      When("the user chooses the option to resolve thread to the customer")
+      When("Resolve thread option is selected and then Continue button is clicked")
       ReplyThreadPage.clickResolveThreadRadioButton()
       ReplyThreadPage.clickContinueButton()
 
@@ -66,16 +68,17 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
 
       val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
       Then("the user is navigated to the  next page and verifies Thread Resolved Banner")
+      Then("Thread resolved banner is displayed")
       ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
 
-      And("the user verifies that thread resolved date is current date")
+      And("Thread resolved date is current date")
       ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
       ThreadResolvedPage.resolutionInformationText() should be(
         "The request is now complete and no further action is required from you at this time."
       )
       ThreadResolvedPage.threadResolvedText() should be("Thread resolved by HMRC")
 
-      Then("the user selects Show link and verifies thread history")
+      Then("Show link is selected and thread history is verified")
       ThreadResolvedPage.selectShowLink()
       ThreadResolvedPage.getReplyReceivedText() should be("Reply received from CustomerFirstname CustomerLastname")
 
