@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.specs.BaseSpec
-import uk.gov.hmrc.ui.specs.tags.SoloTests
+import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
 class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChecks {
@@ -65,6 +65,24 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
       And("the user is navigated to the Check your Answers page ")
 
       val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+      Then("the user is navigated to the  next page and verifies Thread Resolved Banner")
+      ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
+
+      And("the user verifies that thread resolved date is current date")
+      ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
+      ThreadResolvedPage.resolutionInformationText() should be(
+        "The request is now complete and no further action is required from you at this time."
+      )
+      ThreadResolvedPage.threadResolvedText() should be("Thread resolved by HMRC")
+
+      Then("the user selects Show link and verifies thread history")
+      ThreadResolvedPage.selectShowLink()
+      ThreadResolvedPage.getReplyReceivedText() should be("Reply received from CustomerFirstname CustomerLastname")
+
+      And("All thread actions are displayed")
+      CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true
+      CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
+      CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
       summary("What you want to do")      shouldBe "Resolve thread"
       summary("Include your own message") shouldBe "Yes"
