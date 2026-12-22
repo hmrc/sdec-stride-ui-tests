@@ -49,7 +49,24 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
       ReplyThreadPage.clickResolveThreadRadioButton()
       ReplyThreadPage.clickSubmitButton()
 
-      Then("the user is navigated to the  next page ")
+      Then("the user is navigated to the  next page and verifies Thread Resolved Banner")
+      ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
+
+      And("the user verifies that thread resolved date is current date")
+      ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
+      ThreadResolvedPage.resolutionInformationText() should be(
+        "The request is now complete and no further action is required from you at this time."
+      )
+      ThreadResolvedPage.threadResolvedText() should be("Thread resolved by HMRC")
+
+      Then("the user selects Show link and verifies thread history")
+      ThreadResolvedPage.selectShowLink()
+      ThreadResolvedPage.getReplyReceivedText() should be("Reply received from CustomerFirstname CustomerLastname")
+
+      And("All thread actions are displayed")
+      CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true
+      CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
+      CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
 
     }
   }
