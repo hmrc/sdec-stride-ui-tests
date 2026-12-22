@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.specs.BaseSpec
-import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
+import uk.gov.hmrc.ui.specs.tags.SoloTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
 
 class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChecks {
@@ -43,7 +43,10 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
 
   Feature("Internal User Journey - Reply to existing thread for Resolve Thread spec journey") {
 
-    Scenario("Stride User Navigates to Workspace Page to reply to the Existing Thread and responds to resolve thread with YES message ", SoloTests) {
+    Scenario(
+      "Stride User Navigates to Workspace Page to reply to the Existing Thread and responds to resolve thread with YES message ",
+      SoloTests
+    ) {
 
       When("the user chooses the option to resolve thread to the customer")
       ReplyThreadPage.clickResolveThreadRadioButton()
@@ -51,15 +54,52 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
 
       Then("the user is navigated to the Do you want to add a message ? page and checks YES")
 
-      ResolveThreadPage.getPageTitle shouldBe "Do you want to add a message?"
+      ResolveThreadPage.getDoYouWantToAddAMessagePageTitle shouldBe "Do you want to add a message?"
       ResolveThreadPage.clickYesWriteMessage()
-      ResolveThreadPage.enterMessage("Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill. Reading ten pages before bed or practising a tricky chord for five minutes keeps momentum alive on tired days, when an hour-long session would feel impossible. Over a few months, those low-friction routines compound into real confidence—not because you never miss a day, but because coming back feels easy.")
-
+      ResolveThreadPage.enterMessage(
+        "Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill"
+      )
+      ResolveThreadPage.clickResolveThreadSubmitButton()
+      CheckYourAnswersPage.getKeyRows shouldBe "What you want to do"
 
       And("the user is navigated to the Check your Answers page ")
 
+      val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
 
+      summary("What you want to do")      shouldBe "Resolve thread"
+      summary("Include your own message") shouldBe "Yes"
+      summary(
+        "Message to the individual"
+      ) shouldBe "Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill"
+      CheckYourAnswersPage.clickConfirmAndSendButton()
     }
+
+    Scenario(
+      "Stride User Navigates to Workspace Page to reply to the Existing Thread and responds to resolve thread with No message ",
+      SoloTests
+    ) {
+
+      When("the user chooses the option to resolve thread to the customer")
+      ReplyThreadPage.clickResolveThreadRadioButton()
+      ReplyThreadPage.clickSubmitButton()
+
+      Then("the user is navigated to the Do you want to add a message ? page and checks No")
+
+      ResolveThreadPage.getDoYouWantToAddAMessagePageTitle shouldBe "Do you want to add a message?"
+      ResolveThreadPage.clickNo()
+      ResolveThreadPage.clickResolveThreadSubmitButton()
+
+      And("the user is navigated to the Check your Answers page ")
+
+      val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+      summary("What you want to do")      shouldBe "Resolve thread"
+      summary("Include your own message") shouldBe "No"
+      summary(
+        "System message"
+      ) shouldBe "The request is now complete and no further action is required from you at this time."
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+    }
+
   }
 
 }

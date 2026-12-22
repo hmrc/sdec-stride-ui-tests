@@ -21,17 +21,17 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object ResolveThreadPage extends BrowserDriver with BasePage {
 
-  val writeMessageLocator:                 By = By.id("message")
-  val continueButtonLocator:               By = By.id("#main-content form button.govuk-button[type='submit']")
-  val pageTitleLocator:                    By = By.id("#main-content h1.govuk-heading-l")
-  val chooseYesLocator:                    By = By.id("addMessage")
-  val chooseNoLocator:                     By = By.id("addMessage-2")
-  val charactersRemaining:                 By = By.cssSelector(".govuk-character-count__status")
+  val writeMessageLocator:                By = By.id("message")
+  val resolveThreadContinueButtonLocator: By = By.cssSelector("form[action$='/resolve-thread'] button[type='submit']")
+  val pageTitleLocator:                   By = By.cssSelector("#main-content h1.govuk-heading-l")
+  val chooseYesLocator:                   By = By.id("addMessage")
+  val chooseNoLocator:                    By = By.id("addMessage-2")
+  val charactersRemaining:                By = By.cssSelector(".govuk-character-count__status")
 
   def enterMessage(addMessage: String):    Unit   = sendKeys(writeMessageLocator, addMessage)
-  def clickSubmitButton():                 Unit   = click(continueButtonLocator)
-  def getPageTitle:                        String  = getText(pageTitleLocator)
-  def clickYesWriteMessage():               Unit   = clickRadioButton(chooseYesLocator)
-  def clickNo():                            Unit   = clickRadioButton(chooseNoLocator)
-  def getRemainingCharacterCountDisplayed:String = getText(charactersRemaining)
+  def clickResolveThreadSubmitButton():    Unit   = click(resolveThreadContinueButtonLocator)
+  def getDoYouWantToAddAMessagePageTitle:  String = getText(pageTitleLocator)
+  def clickYesWriteMessage():              Unit   = clickRadioButton(chooseYesLocator)
+  def clickNo():                           Unit   = clickRadioButton(chooseNoLocator)
+  def getRemainingCharacterCountDisplayed: String = getText(charactersRemaining)
 }
