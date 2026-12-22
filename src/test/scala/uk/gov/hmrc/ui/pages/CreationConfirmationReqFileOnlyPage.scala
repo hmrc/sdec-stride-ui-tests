@@ -19,13 +19,8 @@ package uk.gov.hmrc.ui.pages
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-
 object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
 
-  val confirmationBannerLocator:            By = By.cssSelector(".govuk-panel__title")
   val customerNameLocator:                  By = By.cssSelector(".govuk-heading-l")
   val customerThreadReferenceLocator:       By = By.cssSelector(".govuk-caption-l")
   val filesRequestedBannerLocator:          By = By.cssSelector(".govuk-panel__title")
@@ -52,7 +47,7 @@ object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
   def getReadByCustomerName: String = getText(customerNameLocator)
   def getCustomerName:       String = getText(customerNameLocator)
   def getReadByDateTimeline: String = getText(dateTimeLineLocator)
-  def getFileRequestedDate:  String = getText(fileRequestedDateLocator)
+  def getFileRequestedDate:  String = getText(fileRequestedDateLocator).split("at")(0).trim
 
   def getFilesRequestedBanner: String = getText(filesRequestedBannerLocator)
 
@@ -67,17 +62,11 @@ object CreationConfirmationReqFileOnlyPage extends BrowserDriver with BasePage {
       FileRequestedBanner
     )
 
-  def fileSubmissionDeadlineDate: String =
-    LocalDateTime.now().plusDays(14).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH))
-
   def getNextResponseDueDate: String = getText(nextResponseDueDateLocator)
 
   def getFileSubmissionInstructionText: String = getText(fileSubmissionInstructionTextLocator)
 
   def getFileRequestedText: String = getText(fileRequestedTextLocator)
-
-  def expectedFileRequestedDate: String =
-    LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
 
   def getFileRequestedDateCustomer: String = getText(fileRequestedDateLocator)
 
