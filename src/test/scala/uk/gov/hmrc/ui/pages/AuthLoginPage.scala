@@ -21,9 +21,10 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 
 object AuthLoginPage extends BrowserDriver with BasePage {
 
-  val url:                String = TestConfiguration.url("sdec-stride-frontend")
-  val replyThreadUrl:     String = "http://localhost:4000/sdec-stride-frontend/threads/KL897865432211/response-type"
-  val readResponseMsgUrl: String = "http://localhost:4000/sdec-stride-frontend/threads/KL897865432211"
+  val url:            String = TestConfiguration.url("sdec-stride-frontend")
+  val replyThreadUrl: String = "http://localhost:4000/sdec-stride-frontend/threads/KL897865432211/response-type"
+  val readResponseThreadPageUrl: String =
+    "http://localhost:4000/sdec-stride-frontend/threads/KL897865432217/response-type"
   val replySendUpdateConfirmationUrl: String = "http://localhost:4000/sdec-stride-frontend/threads/KL897865432215"
   val sendAndRequestAMessageConfirmationUrl: String =
     "http://localhost:4000/sdec-stride-frontend/threads/KL897865432214"
@@ -41,7 +42,7 @@ object AuthLoginPage extends BrowserDriver with BasePage {
 
   def navigateToStrideAuthPage():     Unit   = navigateTo(url)
   def navigateToReplyThreadPage():    Unit   = navigateTo(replyThreadUrl)
-  def navigateToResponseThreadPage(): Unit   = navigateTo(readResponseMsgUrl)
+  def navigateToResponseThreadPage(): Unit   = navigateTo(readResponseThreadPageUrl)
   def getReplyThreadUrl:              String = getCurrentUrl
   // remove below line of code later, as we not supposed to used static url for page navigation
   def navigateReplySendUpdateConfirmationPage():        Unit = navigateTo(replySendUpdateConfirmationUrl)
