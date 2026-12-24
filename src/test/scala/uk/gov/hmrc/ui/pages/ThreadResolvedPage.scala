@@ -30,17 +30,30 @@ object ThreadResolvedPage extends BrowserDriver with BasePage {
   val copyThreadLinkLocator:     By = By.cssSelector("#sidebar-copy-thread-link a.govuk-link")
   val changeDeadlineLinkLocator: By = By.cssSelector("#sidebar-deadlines a.govuk-link")
   val removeAccessButtonLocator: By = By.cssSelector("#sidebar-remove-customer-access a")
+  val writeMessageLocator:       By = By.id("message")
+  val resolveThreadContinueButtonLocator: By = By.cssSelector("form[action$='/resolve-thread'] button[type='submit']")
+  val pageTitleLocator:                   By = By.cssSelector("#main-content h1.govuk-heading-l")
+  val chooseYesLocator:                   By = By.id("addMessage")
+  val chooseNoLocator:                    By = By.id("addMessage-2")
+  val charactersRemaining:                By = By.cssSelector(".govuk-character-count__status")
+  val errorMessageLocator:                By = By.cssSelector("p.govuk-error-message#addMessage-error")
 
-  def getThreadResolvedPageTitle:    String          = getText(threadResolvedPageTitleLocator)
-  def getCurrentDate():              String          = checkReplyDatePlusNoOfDays(0);
-  def getThreadResolvedDate():       String          = getText(threadResolvedDateLocator)
-  def resolutionInformationText():   String          = getText(resolutionInformationLocator)
-  def threadResolvedText():          String          = getText(threadResolvedTextLocator)
-  def selectShowLink():              Unit            = click(showLinkLocator)
-  def timelineElements():            Seq[WebElement] = getElements(replyReceivedTextLocator)
-  def getReplyReceivedText():        String          = timelineElements()(1).getText
-  def isCopyThreadLinkDisplayed:     Boolean         = isElementDisplayed(copyThreadLinkLocator)
-  def isChangeDeadlineLinkDisplayed: Boolean         = isElementDisplayed(changeDeadlineLinkLocator)
-  def isRemoveAccessButtonDisplayed: Boolean         = isElementDisplayed(removeAccessButtonLocator)
-
+  def getThreadResolvedPageTitle:               String          = getText(threadResolvedPageTitleLocator)
+  def getCurrentDate():                         String          = checkReplyDatePlusNoOfDays(0);
+  def getThreadResolvedDate():                  String          = getText(threadResolvedDateLocator)
+  def resolutionInformationText():              String          = getText(resolutionInformationLocator)
+  def threadResolvedText():                     String          = getText(threadResolvedTextLocator)
+  def selectShowLink():                         Unit            = click(showLinkLocator)
+  def timelineElements():                       Seq[WebElement] = getElements(replyReceivedTextLocator)
+  def getReplyReceivedText():                   String          = timelineElements()(1).getText
+  def isCopyThreadLinkDisplayed:                Boolean         = isElementDisplayed(copyThreadLinkLocator)
+  def isChangeDeadlineLinkDisplayed:            Boolean         = isElementDisplayed(changeDeadlineLinkLocator)
+  def isRemoveAccessButtonDisplayed:            Boolean         = isElementDisplayed(removeAccessButtonLocator)
+  def enterResolvedMessage(addMessage: String): Unit            = sendKeys(writeMessageLocator, addMessage)
+  def clickResolveThreadSubmitButton():         Unit            = click(resolveThreadContinueButtonLocator)
+  def getDoYouWantToAddAMessagePageTitle:       String          = getText(pageTitleLocator)
+  def clickYesWriteMessage():                   Unit            = clickRadioButton(chooseYesLocator)
+  def clickNo():                                Unit            = clickRadioButton(chooseNoLocator)
+  def getRemainingCharacterCountDisplayed:      String          = getText(charactersRemaining)
+  def getErrorMessageDisplayed:                 String          = getText(errorMessageLocator)
 }

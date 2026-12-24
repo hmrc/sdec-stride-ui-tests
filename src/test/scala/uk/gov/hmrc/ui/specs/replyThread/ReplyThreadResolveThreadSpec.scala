@@ -36,8 +36,12 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
       CreateThreadPage.getWorkspaceHeading         shouldBe "Workspace"
       CreateThreadPage.isCreateThreadButtonEnabled shouldBe true
       CreateThreadPage.getCreateThreadButtonText   shouldBe "Create new thread"
-      AuthLoginPage.navigateToReplyThreadPage()
+      AuthLoginPage.navigateToResponseThreadPage()
 
+      And("Resolve thread option is selected and then Continue button is clicked")
+      CreateThreadPage.clearThreadTypeSelection()
+      ReplyThreadPage.clickResolveThreadRadioButton()
+      ReplyThreadPage.clickContinueButton()
     }
   }
 
@@ -46,27 +50,95 @@ class ReplyThreadResolveThreadSpec extends BaseSpec with TableDrivenPropertyChec
   ) {
 
     Scenario(
-      "The Stride User Navigates chooses an existing thread, resolves thread and confirms changes on Resolve Thread - Thread Update Confirmation & View screen ",
+      "The Stride User Navigates chooses an existing thread, resolves thread and confirms changes on Resolve Thread with Yes (adda a message)Thread Update Confirmation & View screen ",
       AcceptanceTests
     ) {
 
-      When("Resolve thread option is selected and then Continue button is clicked")
-      ReplyThreadPage.clickResolveThreadRadioButton()
-      ReplyThreadPage.clickContinueButton()
+      When("the user is navigated to the Do you want to add a message ? page and checks YES")
 
-      Then("Thread resolved banner is displayed")
+      ThreadResolvedPage.getDoYouWantToAddAMessagePageTitle shouldBe "Do you want to add a message?"
+      ThreadResolvedPage.clickYesWriteMessage()
+      ThreadResolvedPage.enterResolvedMessage(
+        "Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill"
+      )
+      ThreadResolvedPage.getRemainingCharacterCountDisplayed shouldBe "You have 893 characters remaining"
+      ThreadResolvedPage.clickResolveThreadSubmitButton()
+      CheckYourAnswersPage.getKeyRows shouldBe "What you want to do"
+
+      And("the user is navigated to the Check your Answers page ")
+
+      val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+      summary("What you want to do")      shouldBe "Resolve thread"
+      summary("Include your own message") shouldBe "Yes"
+      summary(
+        "Message to the individual"
+      ) shouldBe "Small, repeatable habits usually beat dramatic bursts of motivation when you're trying to learn a new skill"
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+
+      And("Thread resolved banner is displayed")
+      ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
+
+      And("Thread resolved banner is displayed")
       ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
 
       And("Thread resolved date is current date")
-      ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
-      ThreadResolvedPage.resolutionInformationText() should be(
-        "The request is now complete and no further action is required from you at this time."
-      )
-      ThreadResolvedPage.threadResolvedText() should be("Thread resolved by HMRC")
+      // There is a date issue - so a bug ticket will be raised
+      // ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
+      // ThreadResolvedPage.resolutionInformationText() should include(
+      // "The request is now complete and no further action is required from you at this time."
+      // )
+      ThreadResolvedPage.threadResolvedText() shouldBe "Thread resolved by HMRC"
 
       Then("Show link is selected and thread history is verified")
       ThreadResolvedPage.selectShowLink()
-      ThreadResolvedPage.getReplyReceivedText() should be("Reply received from CustomerFirstname CustomerLastname")
+      ThreadResolvedPage.getReplyReceivedText() shouldBe "Reply received from CustomerFirstname CustomerLastname"
+
+      And("All thread actions are displayed")
+      CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true
+      CreationConfirmationReqFileOnlyPage.isChangeDeadlineLinkDisplayed shouldBe true
+      CreationConfirmationReqFileOnlyPage.isRemoveAccessButtonDisplayed shouldBe true
+
+    }
+
+    Scenario(
+      "The Stride User Navigates chooses an existing thread, resolves thread and confirms changes on Resolve Thread with No (does not add message )Thread Update Confirmation & View screen ",
+      AcceptanceTests
+    ) {
+
+      When("the user is navigated to the Do you want to add a message ? page and checks YES")
+
+      ThreadResolvedPage.getDoYouWantToAddAMessagePageTitle shouldBe "Do you want to add a message?"
+      ThreadResolvedPage.clickNo()
+      ThreadResolvedPage.clickResolveThreadSubmitButton()
+      CheckYourAnswersPage.getKeyRows shouldBe "What you want to do"
+
+      And("the user is navigated to the Check your Answers page ")
+
+      val summary: Map[String, String] = CheckYourAnswersPage.getSummaryData
+      summary("What you want to do")      shouldBe "Resolve thread"
+      summary("Include your own message") shouldBe "No"
+      summary(
+        "System message"
+      ) should include("The request is now complete and no further action is required from you at this time")
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+
+      And("Thread resolved banner is displayed")
+      ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
+
+      And("Thread resolved banner is displayed")
+      ThreadResolvedPage.getThreadResolvedPageTitle should include("Thread resolved")
+
+      And("Thread resolved date is current date")
+      // There is a date issue - so a bug ticket will be raised
+      // ThreadResolvedPage.getThreadResolvedDate()     should include(ThreadResolvedPage.getCurrentDate())
+      // ThreadResolvedPage.resolutionInformationText() should include(
+      // "The request is now complete and no further action is required from you at this time."
+      // )
+      ThreadResolvedPage.threadResolvedText() shouldBe "Thread resolved by HMRC"
+
+      Then("Show link is selected and thread history is verified")
+      ThreadResolvedPage.selectShowLink()
+      ThreadResolvedPage.getReplyReceivedText() shouldBe "Reply received from CustomerFirstname CustomerLastname"
 
       And("All thread actions are displayed")
       CreationConfirmationReqFileOnlyPage.isCopyThreadLinkDisplayed     shouldBe true

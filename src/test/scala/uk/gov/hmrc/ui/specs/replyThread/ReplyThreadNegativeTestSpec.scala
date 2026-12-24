@@ -102,6 +102,28 @@ class ReplyThreadNegativeTestSpec extends BaseSpec with TableDrivenPropertyCheck
 
     }
 
+    Scenario(
+      "The Stride User does not click Yes or No in Resolve Thread Do you want to add a message page?",
+      AcceptanceTests
+    ) {
+
+      When("the user request files to the customer")
+      ReplyThreadPage.clickResolveThreadRadioButton()
+      ReplyThreadPage.clickContinueButton()
+
+      And("the user is navigated to the 'Do you want to add a message page ")
+      ThreadResolvedPage.getDoYouWantToAddAMessagePageTitle shouldBe "Do you want to add a message?"
+
+      And("the User clicks on continue button instead of selectiong the choice Yes or No ")
+      ThreadResolvedPage.clickResolveThreadSubmitButton()
+
+      Then("System displays a validation error prompting the user to Enter a message")
+      ThreadResolvedPage.getErrorMessageDisplayed should include(
+        "Select whether to use the system message or include a personalised message"
+      )
+
+    }
+
     Scenario("The Stride User cannot continue without entering a massage on 'Send an Update' page", AcceptanceTests) {
 
       When("the user request files to the customer")
