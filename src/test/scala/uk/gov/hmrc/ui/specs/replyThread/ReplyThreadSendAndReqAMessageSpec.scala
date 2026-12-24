@@ -20,6 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.AuthLoginPage.*
+import uk.gov.hmrc.ui.pages.ReplyThreadSendAndRequestMsgPage.{fileSubmissionDeadlineDate, responseDeadlineDate}
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.StrideUserLoginData
@@ -42,7 +43,6 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
       And(
         "Stride user navigates to 'Send and request a message' creation page by selecting 'Send and request a message' option on 'Thread Response Options' page"
       )
-      CreateThreadPage.clearThreadTypeSelection()
       ReplyThreadPage.clickSendAndReqAMessageRadioButton()
       ReplyThreadPage.clickContinueButton()
       ReplyThreadSendAndRequestMsgPage.getSendAndReqAMsgTitle shouldBe "Send and request a message"
@@ -91,6 +91,29 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
       And("Stride user clicks on Confirm and Submit button ")
       CheckYourAnswersPage.clickConfirmAndSendButton()
 
+    }
+
+    Scenario(
+      "'Send and request a message' information is correctly captured on 'Thread Update Confirmation' paged",
+      AcceptanceTests
+    ) {
+
+      When("Stride user enters a message along with reply date for the customer")
+      ReplyThreadSendAndRequestMsgPage.enterMessage(
+        "Lorem ipsum dolor sit amet"
+      )
+      ThreadDetailsPage.submitReplyDatePlus30Days()
+      ReplyThreadSendAnUpdatePage.clickContinueButton()
+
+      And(
+        "Stride user can view all the information entered on previous pages correctly captured on 'Check your answer' page"
+      )
+      ReplyThreadSendAndRequestMsgPage.getCheckYourAnswersPage shouldBe "Check your answers"
+      CheckYourAnswersPage.getWarningText                        should include(
+        "The recipient will be notified immediately once you confirm and send."
+      )
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+
       Then(
         "Stride user views 'Message sent and reply requested' banner with the correct customer details on 'Thread update confirmation' page"
       )
@@ -98,41 +121,62 @@ class ReplyThreadSendAndReqAMessageSpec extends BaseSpec with TableDrivenPropert
       AuthLoginPage.navigateSendAndRequestAMessageConfirmationPage()
       // below line commented - dev fix is needed
       // ReplyThreadSendAndRequestMsgPage.getSendAndRequestAMessageConfirmationBanner shouldBe "Message sent and reply requested"
-      // ReplyThreadSendAndRequestMsgPage.getCustomerThreadReferenceNumber shouldBe "Thread reference number: KL897865432214"
+      ReplyThreadSendAndRequestMsgPage.getCustomerThreadReferenceNumber shouldBe "Thread reference number: KL897865432214"
       ReplyThreadSendAndRequestMsgPage.getCustomerName shouldBe "CustomerFirstname CustomerLastname"
 
-      // And("'Message sent and reply requested' confirmation message displayed with date as a system date")
-      // assertTextOnPage(
-      //   ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedConfirmationTextLocator,
-      //   "Message sent and reply requested by HMRC"
-      // )
-      // ReplyThreadSendAndRequestMsgPage.getMessageSentAndReplyRequestedDate shouldBe expectedSystemDate
+      And("'Message sent and reply requested' confirmation message displayed with date as a system date")
+      assertTextOnPage(
+        ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedConfirmationTextLocator,
+        "Message sent and reply requested by HMRC"
+      )
+      ReplyThreadSendAndRequestMsgPage.getMessageSentAndReplyRequestedDate shouldBe expectedSystemDate
 
-      //   And("Response summery is captured alongside response deadline date in the blue callout panel")
-      //   assertTextOnPage(
-      //     ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedInstructionLocator,
-      //    "Response required by " + responseDeadlineDate
-      //   )
-      //  assertTextOnPage(
-      //    ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedMessageLocator,
-      //  "Please respond with a message."
-      //   )
+      And("Response summery is captured alongside response deadline date in the blue callout panel")
+      assertTextOnPage(
+        ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedInstructionLocator,
+        "Response required by " + responseDeadlineDate
+      )
+      assertTextOnPage(
+        ReplyThreadSendAndRequestMsgPage.messageSentAndReplyRequestedMessageLocator,
+        "Please respond with a message."
+      )
 
-      // Then("Stride user can view 'Thread history' by clicking 'Show' button")
-      //  ReplyThreadSendAndRequestMsgPage.clickThreadHistoryShowButton()
-      //  assertTextOnPage(
-      //   ReplyThreadSendAndRequestMsgPage.threadHistoryFileRequestedConfirmationLocator,
-      //    "File(s) requested by HMRC"
-      //  )
-      //  ReplyThreadSendAndRequestMsgPage.getThreadHistoryFileSubmissionInstruction shouldBe "The following must be provided by " + fileSubmissionDeadlineDate
-      //   getListOfFileNames(ReplyThreadSendAndRequestMsgPage.listOfFileNamesInThreadHistoryLocator) shouldBe Seq(
-      //    "Proof of address"
-      //   )
+    }
 
-      //   And("In the 'Thread History' file requested timeline should be backdated")
-      //   ReplyThreadSendAndRequestMsgPage.getThreadHistory1FileRequestedDate should include(
-      //    expectedDateInThreadHistoryOneDayInThePast()
-      //   )
+    Scenario("'Thread History' correctly captured on 'Thread Update Confirmation' page", AcceptanceTests) {
+
+      When("Stride user enters a message along with reply date for the customer")
+      ReplyThreadSendAndRequestMsgPage.enterMessage(
+        "Lorem ipsum dolor sit amet"
+      )
+      ThreadDetailsPage.submitReplyDatePlus30Days()
+      ReplyThreadSendAnUpdatePage.clickContinueButton()
+
+      And(
+        "Stride user can view all the information entered on previous pages correctly captured on 'Check your answer' page"
+      )
+      ReplyThreadSendAndRequestMsgPage.getCheckYourAnswersPage shouldBe "Check your answers"
+      CheckYourAnswersPage.getWarningText                        should include(
+        "The recipient will be notified immediately once you confirm and send."
+      )
+      CheckYourAnswersPage.clickConfirmAndSendButton()
+      AuthLoginPage.navigateSendAndRequestAMessageConfirmationPage()
+
+      Then("Stride user can view 'Thread history' by clicking 'Show' button")
+      ReplyThreadSendAndRequestMsgPage.clickThreadHistoryShowButton()
+      assertTextOnPage(
+        ReplyThreadSendAndRequestMsgPage.threadHistoryFileRequestedConfirmationLocator,
+        "File(s) requested by HMRC"
+      )
+      ReplyThreadSendAndRequestMsgPage.getThreadHistoryFileSubmissionInstruction shouldBe "The following must be provided by " + fileSubmissionDeadlineDate
+      getListOfFileNames(ReplyThreadSendAndRequestMsgPage.listOfFileNamesInThreadHistoryLocator) shouldBe Seq(
+        "Proof of address"
+      )
+
+      And("In the 'Thread History' file requested timeline should be backdated")
+      ReplyThreadSendAndRequestMsgPage.getThreadHistory1FileRequestedDate should include(
+        expectedDateInThreadHistoryOneDayInThePast()
+      )
     }
   }
 }
